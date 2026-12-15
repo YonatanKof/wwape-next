@@ -12,13 +12,8 @@ tags: ['Creative']
 
 {{ $doc.description }}
 
-::GridBlockTwo
-:::GridUnit
-::::lazy-img{src="/designs/boxed/boxed-dark.webp" alt="A black and white woodblock with a surrounding pattern of circles" desc="Dark version"}
-::::
-:::
-:::GridUnit
-::::lazy-img{src="/designs/boxed/boxed.webp" alt="A black and white woodblock with a surrounding pattern of circles" desc="Bright version"}
-::::
-:::
+::lazy-img{src="/designs/boxed/boxed-dark.webp" alt="A black and white woodblock with a surrounding pattern of circles" desc="Dark version"}
+::
+
+::lazy-img{src="/designs/boxed/boxed.webp" alt="A black and white woodblock with a surrounding pattern of circles" desc="Bright version"}
 ::
