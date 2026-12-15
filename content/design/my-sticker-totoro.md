@@ -14,7 +14,7 @@ My son really loves the movie *My Neighbor Totoro*, so I get to see it a lot lat
 
 
 
-::lazy-img{src="/designs/my-sticker-totoro/my-sticker-totoro.webp" thumbhash="sxgGBYDn2vhVh6xdl4qlqQZrhqBY" alt="A collection of whimsical, cartoonish creatures including a bat, lizard, centipede, butterfly, spider, beetle, frog, and several playful black cat faces with yellow eyes and wide grins."}
+::lazy-img{src="/designs/my-sticker-totoro/my-sticker-totoro.webp" alt="A collection of whimsical, cartoonish creatures including a bat, lizard, centipede, butterfly, spider, beetle, frog, and several playful black cat faces with yellow eyes and wide grins."}
 ::
 
 ### Installation guide

@@ -13,7 +13,7 @@ tags: ['Creative']
 
 {{ $doc.description}}
 
-::lazy-img{src="/designs/24-hours-with/24-hours-with.webp" thumbhash="5QcGDQJZmJCGSIcXmIdpZwd5coAY" alt="A digital painting of a snake's face, with multiple large teeth and it's tongue sticking out"}
+::lazy-img{src="/designs/24-hours-with/24-hours-with.webp" alt="A digital painting of a snake's face, with multiple large teeth and it's tongue sticking out"}
 ::
 
 ::YouTubePlayer{videoId="P0o7zgTo320" title="King of Snake, official music video by Tomato" desc="Dogman and the king of snake "}

@@ -169,7 +169,6 @@ Card sorting helped us:
 ::lazy-img
 ---
 src: /work/pepperi-page-builder/PageBuilder-UX-Card-sorting.webp
-thumbhash: +AcGFIKqgqpthoZvqqavNz0FSA
 alt: Our card sorting session - organized chaos at its finest
 desc: Our card sorting session in action - looks messy, worked great
 ---
@@ -381,7 +380,6 @@ The good part about catching issues here? Way cheaper to fix than after writing 
 ::::lazy-img
 ---
 src: /work/pepperi-page-builder/user-testing.webp
-thumbhash: +AcOBIB3d3iAiIeBiIKrkIvwRw
 alt: Users testing interactive prototype
 desc: Our steering committee putting the prototype through its paces
 ---

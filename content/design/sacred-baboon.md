@@ -11,7 +11,7 @@ tags: ['Creative']
 ---
 {{ $doc.description}}
 
-::lazy-img{src="/designs/sacred-baboon/sacred-baboon.webp" thumbhash="31gGFQT4d7lW52Z4hn1HhhpfhdB2" alt="Illustration of an ancient Egyptian statue of a baboon"}
+::lazy-img{src="/designs/sacred-baboon/sacred-baboon.webp" alt="Illustration of an ancient Egyptian statue of a baboon"}
 ::
 
 <!-- ![Illustration of an ancient Egyptian statue of a baboon](/designs/sacred-baboon/sacred-baboon.webp) -->

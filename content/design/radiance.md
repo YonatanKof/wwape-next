@@ -14,5 +14,5 @@ tags: ['Creative']
 
 A stream of energy-carrying particles, emanating from one source, spreading to another. We radiate periodic disturbances, waves propagating in space. We radiate at dangerous levels - for our bodies, for others – to fuck the other. Cancerous energy beam burns, destroys cellular structures, produces genetic changes, gives life, and kills. It's a beautiful solar burst to watch out from, the splitting of the atom, its fusion, the mother of life, the father of lies.
 
-::lazy-img{src="/designs/radiance/radiance.webp" thumbhash="8vcFBQIGjkOEFoh4WYQoel/SUyBj" alt="Image of Zohar by Yonatan Kof" }
+::lazy-img{src="/designs/radiance/radiance.webp" alt="Image of Zohar by Yonatan Kof" }
 ::

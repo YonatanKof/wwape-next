@@ -14,11 +14,11 @@ tags: ['Creative']
 
 ::GridBlockTwo
 :::GridUnit
-::::lazy-img{src="/designs/right-here/right-now.webp" thumbhash="obYBBQDn1wn2mDmlipyJ3Bj2hmFv" alt="Four black crow silhouettes flying against a blue sky" desc="Birds in flight - digitally composed V1"}
+::::lazy-img{src="/designs/right-here/right-now.webp" alt="Four black crow silhouettes flying against a blue sky" desc="Birds in flight - digitally composed V1"}
 ::::
 :::
 :::GridUnit
-::::lazy-img{src="/designs/right-here/right-here.webp" thumbhash="obYFDQL3SHd41zd3eIeXdgiHgnAo" alt="Four black crow silhouettes flying against a blue sky" desc="Birds in flight - digitally composed V2"}
+::::lazy-img{src="/designs/right-here/right-here.webp" alt="Four black crow silhouettes flying against a blue sky" desc="Birds in flight - digitally composed V2"}
 ::::
 :::
 ::
