@@ -1,4 +1,20 @@
 <script setup>
+import thumbhashMap from '~/assets/data/thumbhashes.json';
+import { useWebHaptics } from 'web-haptics/vue';
+const { trigger } = useWebHaptics();
+
+function coverHash(src) {
+	return thumbhashMap[src]?.hash ?? undefined;
+}
+function coverHeight(src, fallback) {
+	return thumbhashMap[src]?.height ?? fallback;
+}
+function coverRatio(src) {
+	const entry = thumbhashMap[src];
+	if (!entry) return undefined;
+	return entry.width / entry.height;
+}
+
 const props = defineProps({
 	designData: {
 		type: Array,
@@ -45,18 +61,25 @@ const { $formatDate } = useNuxtApp();
 		:max-columns="masonryMaxColumns"
 	>
 		<template #default="{ item, index }" :key="index">
-			<NuxtLink class="item" v-if="item._path" :to="item._path + '/'">
+			<NuxtLink @click="trigger([{ duration: 50 }], { intensity: 1 })" class="item" v-if="item._path" :to="item._path + '/'">
 				<div class="item-content">
 					<h3 id="title">{{ item.title }}</h3>
 					<p v-if="showDate" id="mata-data">{{ $formatDate(item.date) }}</p>
 					<p v-if="item.description && showDesc" v-html="item.description"></p>
 				</div>
-				<UnLazyImage
-					:thumbhash="item.cover_image_thumbhash"
+				<PriorityCover
+					v-if="index < 2 && item.cover_image"
 					:src="item.cover_image"
 					:alt="item.image_alt"
-					width="1000"
-					:height="item.cover_image_height"
+					sizes="(max-width: 640px) 50vw, 420px"
+				/>
+				<SizedImage
+					v-else
+					:src="item.cover_image"
+					:alt="item.image_alt"
+					:thumbhash="coverHash(item.cover_image)"
+					sizes="(max-width: 640px) 50vw, 420px"
+					:style="coverRatio(item.cover_image) ? { aspectRatio: coverRatio(item.cover_image) } : undefined"
 				/>
 			</NuxtLink>
 

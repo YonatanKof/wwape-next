@@ -1,16 +1,14 @@
 <script setup>
-const config = useRuntimeConfig();
-
 const nuxtApp = useNuxtApp();
 nuxtApp.$pageMetaTags({
-	metaTitle: `Amazing design work and illustrations by ${config.public.siteOwnerName} of the ${config.public.siteName}`,
+	metaTitle: 'Design & illustration by Yonatan Ben Knaan | WWApe',
 	metaDesc: 'Browse a collection of personal design projects and illustrations that explore creativity in everyday life. Simple, expressive, and visually engaging pieces that reflect a unique artistic style',
 	metaImg: '/images/designs-social.jpg',
 	metaImgAlt: 'Social cover for this site design page',
 });
 // Find the number of blogs present
-const designCountLimit = 20;
-const { data } = await useAsyncData(`content-/design`, async () => {
+const designCountLimit = 16;
+const { data } = await useContentData(`content-/design`, async () => {
 	const _designs = await queryContent('/design').only('title').find();
 	return Math.ceil(_designs.length / designCountLimit);
 });

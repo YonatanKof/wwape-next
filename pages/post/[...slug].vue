@@ -3,13 +3,8 @@
 // const { toc } = useContent();
 const { path } = useRoute();
 const cleanPath = path.replace(/\/+$/, '');
-// For the previous & next items
-const [prev, next] = await queryContent('/post')
-	.only(['_path', 'title', 'social_image'])
-	.sort({ date: -1 })
-	.findSurround(cleanPath);
 // Data for the meta tags ↓
-const { data, error } = await useAsyncData(cleanPath, async () => {
+const { data, error } = await useContentData(cleanPath, async () => {
 	// Remove a trailing slash in case the browser adds it, it might break the routing
 	// fetch document where the document path matches with the current route
 	let article = queryContent('/post').where({ _path: cleanPath }).findOne();
@@ -17,6 +12,15 @@ const { data, error } = await useAsyncData(cleanPath, async () => {
 		article: await article,
 	};
 });
+if (!data.value?.article) throwPageNotFound(error.value);
+// For the previous & next items
+const { data: surround } = await useContentData(`post-surround-${cleanPath}`, () =>
+	queryContent('/post')
+		.only(['_path', 'title', 'social_image'])
+		.sort({ date: -1 })
+		.findSurround(cleanPath),
+);
+const [prev, next] = surround.value ?? [null, null];
 
 const config = useRuntimeConfig();
 // const siteTitle = `A post by ${config.public.siteOwnerName} of the ${config.public.siteName}`;
@@ -28,7 +32,7 @@ const cleanDescription = data.value?.article?.description.replace(/<[^>]*>/g, ''
 
 const nuxtApp = useNuxtApp();
 nuxtApp.$pageMetaTags({
-	metaTitle: `A post by ${config.public.siteOwnerName} of the ${config.public.siteName}`,
+	metaTitle: 'Yonatan Ben Knaan | WWApe',
 	metaTitleData: data.value?.article?.title,
 	metaDesc: cleanDescription,
 	metaImg: image,
@@ -56,13 +60,12 @@ nuxtApp.$pageMetaTags({
 							<hr />
 							<h3 id="sub-title" v-html="doc.description"></h3>
 						</div>
-						<UnLazyImage
+						<PriorityCover
+							v-if="doc.cover_image"
 							id="article-image"
-							:thumbhash="doc.cover_image_thumbhash"
 							:src="doc.cover_image"
 							:alt="doc.image_alt"
-							:height="doc.cover_image_height"
-							auto-sizes
+							sizes="(max-width: 880px) 100vw, 640px"
 						/>
 					</section>
 					<hr />
@@ -86,7 +89,7 @@ nuxtApp.$pageMetaTags({
 				<!-- <SeeMore :prev="prev" :next="next" /> -->
 			</template>
 			<template #not-found>
-				<ErrorMsg />
+				<MissingPage />
 			</template>
 		</ContentDoc>
 	</main>

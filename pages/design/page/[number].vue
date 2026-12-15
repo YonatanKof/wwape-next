@@ -1,8 +1,8 @@
 
 <script setup>
 // Fetching data
-const { path, params } = useRoute();
-const designCountLimit = 20;
+const { params } = useRoute();
+const designCountLimit = 16;
 
 const getPageLimit = (totalPosts) => {
     return Math.ceil(totalPosts / designCountLimit);
@@ -12,24 +12,22 @@ const getPageNumber = () => {
     return Number(params.number);
 };
 
-// Attempt to get the number
-const router = useRouter();
-let pageNo;
-try {
-    pageNo = getPageNumber();
-    if (isNaN(pageNo) || pageNo <= 0) {
-        router.replace('/design/');
-    }
-} catch (err) {
-    console.error(err);
-    router.replace('/design/');
-}
+const pageNo = getPageNumber();
+if (!Number.isInteger(pageNo) || pageNo < 1) throwPageNotFound();
 
-const config = useRuntimeConfig();
+const { data: pageItems } = await useContentData(`design-page-items-${pageNo}`, () =>
+	queryContent('/design')
+		.only(['title'])
+		.sort({ date: -1 })
+		.skip(designCountLimit * (pageNo - 1))
+		.limit(designCountLimit)
+		.find(),
+);
+if (!pageItems.value?.length) throwPageNotFound();
 
 const nuxtApp = useNuxtApp();
 nuxtApp.$pageMetaTags({
-	metaTitle: `Amazing design work and illustrations by ${config.public.siteOwnerName} of the ${config.public.siteName}`,
+	metaTitle: `Design & illustration – Page ${pageNo} | WWApe`,
 	metaDesc: 'Browse a collection of personal design projects and illustrations that explore creativity in everyday life. Simple, expressive, and visually engaging pieces that reflect a unique artistic style',
 	metaImg: '/images/designs-social.jpg',
 	metaImgAlt: 'Social cover for this site design page',
@@ -52,7 +50,7 @@ nuxtApp.$pageMetaTags({
             <!-- In case it is found -->
             <template v-slot="{ data }">
                 <section id="main" class="!pt-0">
-                    <ItemList :design-data="data" />
+                    <ItemList :design-data="data" :showDesc="false" />
                     <ContentQuery
                         path="/design"
                         :only="['title', 'date', '_path', 'cover_image', 'cover_image_thumbhash', 'cover_image_height', 'image_alt', 'description']"
@@ -75,10 +73,7 @@ nuxtApp.$pageMetaTags({
             </template>
             <!-- In case not found -->
             <template #not-found>
-                <!-- Show hero and message -->
-                <section id="main">
-                    <ItemList :data="[]" message="There are no posts in this page, maybe try searching on another one."/>
-                </section>
+                <MissingPage />
             </template>
         </ContentQuery>
     </main>

@@ -1,14 +1,12 @@
 <script setup>
-const config = useRuntimeConfig();
-
 const nuxtApp = useNuxtApp();
 nuxtApp.$pageMetaTags({
-	metaTitle: `Amazing posts by ${config.public.siteOwnerName} of the ${config.public.siteName}`,
+	metaTitle: 'Posts on whatnot by Yonatan Ben Knaan | WWApe',
 	metaDesc: 'Browse a collection of personal design projects and illustrations that explore creativity in everyday life. Simple, expressive, and visually engaging pieces that reflect a unique artistic style',
 	metaImg: '/images/posts-social.jpg',
 	metaImgAlt: 'Social cover for this site posts page',
 });
-const { data } = await useAsyncData('equal', () => {
+const { data } = await useContentData('post-list', () => {
 	return queryContent('post').sort({ date: -1 }).where({}).find();
 });
 </script>

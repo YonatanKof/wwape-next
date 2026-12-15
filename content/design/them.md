@@ -4,8 +4,6 @@ author_name: 'Yonatan Ben Knaan'
 date: '2021-05-22'
 updated: ''
 cover_image: '/designs/them/them-tn.webp'
-cover_image_height: '525'
-cover_image_thumbhash: 'z/cFBIRpBaeIeHhimHdviPOIiA'
 social_image: '/designs/them/them-social.jpg'
 image_alt: "Two figures that are the N'Dhala people calender"
 description: "The N'Dhala people calender"
@@ -20,7 +18,8 @@ This is an early calendar where every ray of the headdresses represent a fortnig
 
 <!-- <Them /> -->
 
-![The N'Dhala people calender](/designs/them/them.webp)
+::lazy-img{src="/designs/them/them.webp" alt="The N'Dhala people calender"}
+::
 
 
 

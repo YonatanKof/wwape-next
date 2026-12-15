@@ -1,10 +1,9 @@
 <!-- This is a single post -->
 <script setup>
 const { path } = useRoute();
-const { toc } = useContent();
 const cleanPath = path.replace(/\/+$/, '');
 
-const { data, error } = await useAsyncData(cleanPath, async () => {
+const { data, error } = await useContentData(cleanPath, async () => {
 	// Remove a trailing slash in case the browser adds it, it might break the routing
 	// fetch document where the document path matches with the current route
 	let article = queryContent('/work').where({ _path: cleanPath }).findOne();
@@ -12,6 +11,7 @@ const { data, error } = await useAsyncData(cleanPath, async () => {
 		article: await article,
 	};
 });
+if (!data.value?.article) throwPageNotFound(error.value);
 
 const config = useRuntimeConfig();
 
@@ -24,7 +24,7 @@ const { $formatDate } = useNuxtApp();
 
 const nuxtApp = useNuxtApp();
 nuxtApp.$pageMetaTags({
-	metaTitle: `Product design by ${config.public.siteOwnerName} of the ${config.public.siteName}`,
+	metaTitle: 'Yonatan Ben Knaan | WWApe',
 	metaTitleData: data.value?.article?.title,
 	metaDesc: cleanDescription,
 	metaImg: image,
@@ -45,7 +45,7 @@ function confirm() {
 		<ContentDoc>
 			<template v-slot="{ doc }">
 				<button v-if="doc.showToc === true" @click="show = true">Table of content</button>
-				<TableOfContent v-model="show" @confirm="() => confirm()" :tocData="toc" />
+				<TableOfContent v-model="show" @confirm="() => confirm()" :tocData="doc.body?.toc" />
 				<main>
 					<section id="article-header">
 						<div id="article-info">
@@ -70,7 +70,7 @@ function confirm() {
 				</main>
 			</template>
 			<template #not-found>
-				<ErrorMsg />
+				<MissingPage />
 			</template>
 		</ContentDoc>
 	</main>
@@ -104,6 +104,7 @@ main {
 	flex-direction: row;
 	gap: var(--space-xs);
 	align-items: center;
+	margin-block: var(--space-xs);
 }
 
 .meta-data > p,

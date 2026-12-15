@@ -4,8 +4,6 @@ author_name: 'Yonatan Ben Knaan'
 date: '2024-08-15'
 updated: ''
 cover_image: '/posts/design-tokens/design-tokens.webp'
-cover_image_height: '400'
-cover_image_thumbhash: '8OcFFYQGe4ZkqmiHeKdoiAZ1d3Bn'
 social_image: '/posts/design-tokens/design-tokens-social.jpg'
 image_alt: ''
 description: 'A brief intro and visualisation of <em>design tokens</em>'
@@ -126,8 +124,8 @@ But what about this CSS declaration?
 
 This big declaration above is just styling for the silly description text under the `img` or `video` tag.
 
-![Description text under the "img" or "video" tag](/posts/design-tokens/slily.webp){style="max-width: 320px;"}
-*Description text under the `img` & `video` tags*
+::lazy-img{src="/posts/design-tokens/slily.webp" alt="Description text under the "img" or "video" tag" desc="Description text under the <code>img</code> & <code>video</code> tags" style="max-width: 320px;"}
+::
 
 Wouldn't be nicer to include it with just one line? For example:
 

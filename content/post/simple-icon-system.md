@@ -4,8 +4,6 @@ author_name: 'Yonatan Ben Knaan'
 date: '2023-12-18'
 updated: ''
 cover_image: '/posts/simple-icon-system/simple-icon-system.svg'
-cover_image_height: '640'
-cover_image_thumbhash: '9TgGNYrYZ3dwh4iLdWiHePiMfYAn'
 social_image: '/posts/simple-icon-system/simple-icon-system-social.jpg'
 image_alt: 'Cover art for SVGs & Vue article'
 description: 'Build a simple SVG icon system with Vue & Nuxt'
@@ -41,8 +39,8 @@ In terms of graphic design an *icon system* is a collection of icons that work t
 
 You can see [in this link a nice example of an icon system](https://www.sketch.com/s/84463519-df2a-475d-b8d2-bd250755763d)  I created for [Pepperi](https://www.pepperi.com/) B2B commerce company – it utilizes color tokens and is hooked up to Pepperi's theme editor. You can also [checkout its **Storybook** in this link](https://60ae3e9eff8e4c003b2f90d4-rocitoujqz.chromatic.com/?path=/docs/components-icon--base).
 
-![Some of Pepperi icons](/posts/simple-icon-system/Pepp-Icons.webp)
-*Some of Pepperi icons ☝️*
+::lazy-img{src="/posts/simple-icon-system/Pepp-Icons.webp" alt="Some of Pepperi icons" desc="Some of Pepperi icons ☝️"}
+::
 
 ### Icon system for development
 

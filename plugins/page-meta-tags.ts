@@ -1,13 +1,12 @@
+import { absolutePageUrl } from '~/utils/site-url';
+
 export default defineNuxtPlugin(() => {
 	const config = useRuntimeConfig();
-	const { path } = useRoute();
-	const cleanPath = path.replace(/\/+$/, '');
-	const dynamicUrl = config.public.baseUrl;
-	const canonicalPath = dynamicUrl + cleanPath;
+	const route = useRoute();
 
 	// This is my abstraction for setting meta tags
 	const usePageMetaTags = ({
-		metaTitle = `A site by ${config.public.siteOwnerName} of the ${config.public.siteName}`,
+		metaTitle = 'Yonatan Ben Knaan – Design, art, writing & UX | WWApe',
 		metaAuthor = config.public.siteOwnerName,
 		metaSiteName = config.public.siteName,
 		// metaArticleAuthor = undefined,
@@ -35,20 +34,48 @@ export default defineNuxtPlugin(() => {
 		metaImageWidth = 1200,
 		metaImageHeight = 630,
 		metaImageType = 'image/jpeg' as 'image/jpeg' | 'image/gif' | 'image/png' | null | undefined,
-		metaCanonicalPath = canonicalPath,
+		metaCanonicalPath = undefined as string | undefined,
 		metaPublishedTime = undefined,
 		metaModifiedTime = undefined,
 	} = {}) => {
+		const canonicalHref = () => metaCanonicalPath ?? absolutePageUrl(route.path);
+		// Item pages pass the content title as metaTitleData. ContentDoc also
+		// writes that raw title into <title> and og:title, so this string is
+		// the document title, and og:title is registered above useContentHead.
+		const pageTitle = metaTitleData ? `${metaTitleData} by ${metaTitle}` : metaTitle;
+
 		useHead({
-			titleTemplate: (titleChunk) => {
-				return titleChunk ? `${titleChunk} - ` + metaTitle : metaTitle;
-			},
+			title: pageTitle,
+			titleTemplate: () => pageTitle,
 			htmlAttrs: { lang: 'en' },
+			meta: [
+				{
+					property: 'og:title',
+					content: pageTitle,
+					tagPriority: 'high',
+				},
+			],
 			link: [
 				{
 					hid: 'canonical',
 					rel: 'canonical',
-					href: metaCanonicalPath,
+					href: canonicalHref,
+				},
+				{
+					rel: 'icon',
+					href: '/favicon.svg',
+					type: 'image/svg+xml',
+				},
+				{
+					rel: 'icon',
+					href: '/favicon.ico',
+					sizes: '32x32',
+					type: 'image/x-icon',
+				},
+				{
+					rel: 'apple-touch-icon',
+					href: '/apple-touch-icon.png',
+					sizes: '180x180',
 				},
 			],
 		});
@@ -63,17 +90,18 @@ export default defineNuxtPlugin(() => {
 			articlePublishedTime: metaPublishedTime,
 			articleModifiedTime: metaModifiedTime,
 
-			ogTitle: () => (metaTitleData ? metaTitleData + ` - ` + metaTitle : metaTitle),
+			ogTitle: pageTitle,
 			ogSiteName: metaSiteName,
 			ogDescription: () => metaDesc,
 			ogType: metaOgType,
+			ogUrl: canonicalHref,
 			ogImage: metaImg,
 			ogImageAlt: metaImgAlt,
 			ogImageWidth: metaImageWidth,
 			ogImageHeight: metaImageHeight,
 			ogImageType: metaImageType,
 
-			twitterTitle: () => (metaTitleData ? metaTitleData + ` - ` + metaTitle : metaTitle),
+			twitterTitle: pageTitle,
 			twitterDescription: () => metaDesc,
 			twitterCard: metaTwitterCard,
 			twitterSite: metaTwitterSite,

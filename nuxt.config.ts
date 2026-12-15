@@ -1,4 +1,7 @@
+import { siteUrl } from './utils/site-url';
+
 const siteOwnerNameHere = 'Yonatan Ben Knaan';
+// Social images are still prefixed with this deploy URL. Page URLs use siteUrl.
 const baseUrlHere = process.env.DEPLOY_PRIME_URL;
 const SiteNameHere = 'WWApe';
 
@@ -11,13 +14,43 @@ export default defineNuxtConfig({
 		'nuxt-clarity-analytics',
 		'@nuxt/image',
 		`@nuxtjs/color-mode`,
+		// Robots before sitemap so disallowed routes are left out of the sitemap.
+		'@nuxtjs/robots',
+		'@nuxtjs/sitemap',
 	],
+	// Production origin for sitemap, robots, and canonical URLs.
+	site: {
+		url: siteUrl,
+		name: 'WWApe',
+	},
+	robots: {
+		// pages/temp is unpublished, except the public CV at /temp/cv.
+		allow: ['/temp/cv'],
+		disallow: ['/temp'],
+		metaTag: false,
+		robotsEnabledValue: 'index, follow',
+	},
+	sitemap: {
+		// Content paths match the public routes. documentDriven stays off.
+		strictNuxtContentPaths: true,
+		discoverImages: false,
+		discoverVideos: false,
+		// Prerendered into dist/. Skip the runtime cache so Netlify does not
+		// route /sitemap.xml through a builder function.
+		cacheMaxAgeSeconds: false,
+		runtimeCacheStorage: false,
+		sources: ['/api/sitemap-urls'],
+	},
+	nitro: {
+		prerender: {
+			routes: ['/robots.txt', '/sitemap.xml'],
+		},
+	},
 	routeRules: {
 		'/hunt/**': { redirect: '/work/**' },
 	},
 	content: {
-		documentDriven: true,
-		toc: true,
+		documentDriven: false,
 		highlight: {
 			langs: ['json', 'js', 'ts', 'html', 'css', 'scss', 'vue', 'shell', 'mdc', 'md', 'yaml'],
 			// Theme used in all color schemes.
@@ -33,6 +66,10 @@ export default defineNuxtConfig({
 			},
 		},
 		markdown: {
+			toc: {
+				depth: 3,
+				searchDepth: 3,
+			},
 			anchorLinks: {
 				depth: 6,
 			},

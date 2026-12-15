@@ -4,17 +4,15 @@ author_name: Yonatan Ben Knaan
 date: '2020-11-12'
 updated: '2024--08-28'
 cover_image: '/posts/md-content-types/md-content-types.webp'
-cover_image_height: '450'
-cover_image_thumbhash: 'rUcCDYTnaWZ3iHePYol4cxd4cH74'
 social_image: /posts/md-content-types/md-content-types.webp
 image_alt: 'Logo of the Markdown syntax'
-description: 'Just a friendly goto place for me to review all the MD types I use in this website'
+description: All the MD types I use in this website including Nuxt Content's MDC Syntax
 tags: ['dev']
 ---
 
-Hi all 👋  
+Hi all 👋 
 
-A page to review all the `Markdown` syntax I use in this `Nuxt Content` website.
+A page to review all the `Markdown` syntax I use in this [Nuxt Content](https://content.nuxt.com/docs/files/markdown) website.
 
 ::QuoteBig
 ---
@@ -72,6 +70,7 @@ How to write titles.
 
 > This is a *Blockquote*. Write `>` to use it
 
+Hello [World]{.make-it-pop}!
 
 ::gridBlock{colNum="2" gap="var(--space-m)"}
 :::grid-unit
@@ -89,6 +88,8 @@ How to write titles.
 >> The human face a furnace sealed,
 >>
 > The human heart its hungry gorge.
+
+> After their 1995 debut _Delta Aquarids_, they returned the following year with *Violent Relaxation*, and ~~Access Denied~~ followed in 1999.
 ```
 :::
 :::grid-unit
@@ -105,6 +106,12 @@ How to write titles.
 >> The human face a furnace sealed,
 >>
 > The human heart its hungry gorge.
+
+> After their 1995 debut 
+> - _Delta Aquarids_, they returned the following year 
+> - with *Violent Relaxation*, and 
+> - ~~Access Denied~~ followed in 1999.
+
 :::
 ::
 
@@ -234,35 +241,53 @@ export default {
 
 ## Images
 
-> In order to have the image caption right there should be 2 things:
+### Simple markdown image
 
-[Syntax ↓]{.dimmed}
-
-`![alt](src)`
+The native markdown syntax still works for quick, unstyled images with no lazy loading.
 
 [Input ↓]{.dimmed}
 
-`![Night Thoughts](/misc/night-thoughts.webp)`
-
-[Output ↓]{.dimmed}
-
-![Night Thoughts](/misc/night-thoughts.webp)
-
-##### To add a nice looking subtitle
-
-
-- No space between the image and the caption 
-- The caption should have an `*`, i.e be an `em` tag
-
-[Input ↓]{.dimmed}
 ```md
 ![Night Thoughts](/misc/night-thoughts.webp)
-*Night Thoughts by William Blake, Watercolor*
 ```
 
 [Output ↓]{.dimmed}
+
 ![Night Thoughts](/misc/night-thoughts.webp)
-*Night Thoughts by William Blake, Watercolor*
+
+### `::lazy-img` component
+
+The preferred way. Gives you lazy loading, blur placeholder from thumbhash, and an optional styled caption.
+
+#### Basic
+
+[Input ↓]{.dimmed}
+
+```md
+::lazy-img{src="/misc/night-thoughts.webp" alt="Night Thoughts"}
+::
+```
+
+[Output ↓]{.dimmed}
+
+::lazy-img{src="/misc/night-thoughts.webp" alt="Night Thoughts"}
+::
+
+#### With a caption
+
+<!-- Use the `desc` prop. Since it renders with `v-html`, you can include HTML: `<a>`, `<strong>`, `<code>`. -->
+
+[Input ↓]{.dimmed}
+
+```md
+::lazy-img{src="/misc/night-thoughts.webp" alt="Night Thoughts" desc="Night Thoughts by William Blake, Watercolor"}
+::
+```
+
+[Output ↓]{.dimmed}
+
+::lazy-img{src="/misc/night-thoughts.webp" alt="Night Thoughts" desc="Night Thoughts by William Blake, Watercolor"}
+::
 
 ## Links
 
@@ -281,15 +306,44 @@ Sandy hole with nothing in it to sit down on or to eat: it was a [hobbit-hole][1
 
 ## Tables
 
-| Syntax    | Description |
-| --------- | ----------- |
-| Header    | Title       |
-| Paragraph | Text        |
+Simple example of a table:
 
-| Syntax    | Description |   Test Text |
+::gridBlock{colNum="2" gap="var(--space-m)"}
+:::grid-unit
+###### [Input ↓]{.dimmed}
+```md
+| Header 1st cell    | Last header cell |
+| --------- | ----------- |
+| Row 1 Cell 1    | Row 1 Cell 2       |
+| Row 2 Cell 2 | Row 2 Cell 2        |
+```
+:::
+:::grid-unit
+###### [Output ↓]{.dimmed}
+| Header 1st cell    | Last header cell |
+| --------- | ----------- |
+| Row 1 Cell 1    | Row 1 Cell 2       |
+| Row 2 Cell 2 | Row 2 Cell 2        |
+:::
+::
+
+Example of a table with aligned cells using `:` for positioning:
+
+###### [Input ↓]{.dimmed}
+
+```md
+| Header 1st cell    | 2nd header cell |   Last header cell |
 | :-------- | :---------: | ----------: |
-| Header    |    Title    | Here's this |
-| Paragraph |    Text     |    And more |
+| 1st row | Veterans of the French dance scene | Here's this cell content |
+| 2nd row | Serge Souque, Loic Van Pouke and Stephane Holwick | And more |
+```
+
+###### [Output ↓]{.dimmed}
+
+| Header 1st cell    | 2nd header cell |   Last header cell |
+| :-------- | :---------: | ----------: |
+| 1st row | Veterans of the French dance scene | Here's this cell content |
+| 2nd row | Serge Souque, Loic Van Pouke and Stephane Holwick | And more |
 
 ## Checkbox – MIA
 
