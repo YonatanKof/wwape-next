@@ -7,7 +7,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "thumbhash": "node scripts/generate-thumbhashes.mjs"
+    "thumbhash": "node scripts/generate-thumbhashes.mjs",
+    "fonts": "python3 scripts/build-fonts.py"
   },
   "devDependencies": {
     "@nuxt/content": "npm:@nuxt/content-edge@2.13.1-28672741.112e79d",
