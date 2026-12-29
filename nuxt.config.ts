@@ -77,18 +77,22 @@ export default defineNuxtConfig({
 	},
 
 	devtools: { enabled: true },
-	css: ['~/assets/styles/style.scss', 'vue-final-modal/style.css'],
+	css: [
+		'~/assets/styles/style.scss',
+		'vue-final-modal/style.css',
+		'~/assets/styles/reset.scss',
+		'~/assets/styles/tokens.scss',
+		'~/assets/styles/utopia.scss',
+		'~/assets/styles/table.scss',
+		'~/assets/styles/typography.scss',
+	],
 	vite: {
 		css: {
 			preprocessorOptions: {
 				scss: {
 					additionalData: `
-						@use '~/assets/styles/reset' as *; 
-						@use '~/assets/styles/vars' as *; 
-						@use '~/assets/styles/mixins' as *; 
-						@use '~/assets/styles/utopia' as *; 
-						@use '~/assets/styles/table' as *;
-						@use '~/assets/styles/typography' as *;`,
+						@use '~/assets/styles/vars' as *;
+						@use '~/assets/styles/mixins' as *;`,
 				},
 			},
 		},

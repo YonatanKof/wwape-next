@@ -95,9 +95,6 @@ section {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	& * {
-		margin-block-start: var(--space-3xs);
-	}
 }
 
 p {
