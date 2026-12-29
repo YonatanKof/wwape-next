@@ -1,0 +1,82 @@
+<script setup>
+usePlaygroundPage(
+	'Images',
+	'Image components from WWApe: LazyImg, SizedImage, PriorityCover, and BaseImage.',
+);
+</script>
+
+<template>
+	<PlaygroundShell
+		title="Images"
+		note="Sources are existing public files. LazyImg and BaseImage open FullScreenModal on click."
+	>
+		<PlaygroundSection title="PriorityCover" note="Eager cover used for the first cards and article headers. SVG covers keep their viewBox size.">
+			<div class="pg-grid">
+				<PlaygroundSpecimen label="raster: /posts/design-tokens/design-tokens.webp">
+					<PriorityCover
+						src="/posts/design-tokens/design-tokens.webp"
+						alt="Design Tokens cover"
+						sizes="(max-width: 640px) 100vw, 420px"
+					/>
+				</PlaygroundSpecimen>
+				<PlaygroundSpecimen label="svg: /posts/simple-icon-system/simple-icon-system.svg">
+					<PriorityCover
+						src="/posts/simple-icon-system/simple-icon-system.svg"
+						alt="Cover art for SVGs and Vue article"
+						sizes="(max-width: 640px) 100vw, 420px"
+					/>
+				</PlaygroundSpecimen>
+			</div>
+		</PlaygroundSection>
+
+		<PlaygroundSection title="SizedImage" note="Lazy UnLazyImage by default. eager uses a native img and preloads.">
+			<div class="pg-grid">
+				<PlaygroundSpecimen label="lazy, thumbhash from the map">
+					<SizedImage
+						src="/designs/hanuman-langur-skull/hanuman-langur-skull-tn.webp"
+						alt="Outlined Hanuman Langur Skull"
+						sizes="(max-width: 640px) 100vw, 420px"
+					/>
+				</PlaygroundSpecimen>
+				<PlaygroundSpecimen label="eager true">
+					<SizedImage
+						eager
+						src="/posts/hwb-colors/hwb-colors.webp"
+						alt="The HWB color wheel depiction"
+						sizes="(max-width: 640px) 100vw, 420px"
+					/>
+				</PlaygroundSpecimen>
+			</div>
+		</PlaygroundSection>
+
+		<PlaygroundSection title="LazyImg" note="Markdown ::lazy-img. Click to open the full-screen modal.">
+			<div class="pg-stack">
+				<PlaygroundSpecimen label="src + alt" wide>
+					<LazyImg
+						src="/designs/hanuman-langur-skull/hanuman-langur-skull.webp"
+						alt="Hanuman Langur Skull"
+					/>
+				</PlaygroundSpecimen>
+				<PlaygroundSpecimen label="src + alt + desc" wide>
+					<LazyImg
+						src="/posts/design-tokens/slily.webp"
+						alt="Description text under the img or video tag"
+						desc="Description text under the img and video tags"
+					/>
+				</PlaygroundSpecimen>
+			</div>
+		</PlaygroundSection>
+
+		<PlaygroundSection title="BaseImage" note="Older content image with a NuxtImg placeholder. Still used on the HWB post.">
+			<PlaygroundSpecimen label="src, alt, width, height, desc" wide>
+				<BaseImage
+					src="/posts/hwb-colors/hwb-colors-model.webp"
+					alt="HWB color wheel diagram"
+					:width="960"
+					:height="960"
+					desc="HWB color wheel diagram showing Hue, Whiteness, and Blackness."
+				/>
+			</PlaygroundSpecimen>
+		</PlaygroundSection>
+	</PlaygroundShell>
+</template>

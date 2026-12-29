@@ -1,0 +1,10 @@
+---
+description: Keep the /playground hub in sync when adding or changing visual components.
+alwaysApply: true
+---
+
+# Playground
+
+Whenever you add a new visual/UI component under `components/` (or a new visual variant or prop of an existing one), also add or update a specimen on the matching `/playground` page, or create a new page under `pages/playground/` and register it in the playground pages list so it appears on the `/playground` index.
+
+Use `usePlaygroundPage()`, `PlaygroundShell` / `PlaygroundSection` / `PlaygroundSpecimen`, real sample data, and label the props shown. Keep pages `noindex` and out of the sitemap (the existing setup handles this). Never change env var handling, page titles, or `plugins/page-meta-tags.ts`.
