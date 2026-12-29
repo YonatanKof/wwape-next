@@ -3,16 +3,29 @@ const color = ref('hwb(0 0% 0%)');
 // Created once on the server and reused from the Nuxt payload. A new
 // Math.random() during client setup does not match the server markup.
 const baseHue = useState('hwb-color-model-base-hue', () => Math.floor(Math.random() * 360));
+const hueTrack =
+	'linear-gradient(to right, hwb(0 0% 0%), hwb(60 0% 0%), hwb(120 0% 0%), hwb(180 0% 0%), hwb(240 0% 0%), hwb(300 0% 0%), hwb(360 0% 0%))';
 </script>
 
 <template>
 	<section>
-		<label for="hue"
-			><h4>
-				Update hue <code>{{ baseHue }}</code>
-			</h4>
-		</label>
-		<input type="range" id="hue" name="hue" min="0" max="359" v-model="baseHue" />
+		<RangeField
+			id="hue"
+			name="hue"
+			label="Update hue"
+			v-model="baseHue"
+			:min="0"
+			:max="359"
+			:filled="false"
+			:show-value="false"
+			:track-background="hueTrack"
+		>
+			<template #label>
+				<h4>
+					Update hue <code>{{ baseHue }}</code>
+				</h4>
+			</template>
+		</RangeField>
 		<h4>From pure huw to pure white – 10 steps</h4>
 		<div class="color-line" id="white-shift">
 			<div
@@ -95,6 +108,9 @@ section {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	& * {
+		margin-block-start: var(--space-3xs);
+	}
 }
 
 p {

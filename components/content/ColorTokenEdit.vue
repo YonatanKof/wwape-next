@@ -24,13 +24,18 @@ onMounted(() => {
 <template>
 	<div class="color-edit">
 		<form>
-			<label for="color-input">
-				<em>Click to update color</em>
-			</label>
-			<div>
-				<code>--color-{{ colorName }}-main</code>
-				<input type="color" id="this-color-input" name="color-input" v-model="color" />
-			</div>
+			<ColorField
+				:id="`color-input-${colorName}`"
+				name="color-input"
+				label="Click to update color"
+				v-model="color"
+				:resolve-from="`var(--color-${colorName}-main)`"
+			>
+				<template #label>
+					<em>Click to update color</em>
+				</template>
+			</ColorField>
+			<code>--color-{{ colorName }}-main</code>
 		</form>
 		<hr />
 		<div class="all-colors">

@@ -70,63 +70,48 @@ const compGridLineY = ref(-5);
 			</div>
 		</div>
 		<fieldset class="pers-form">
-			<label v-if="showPerspective" class="pers-form__label" for="perspective"
-				>Station Point (Wide or narrow)
-				<input
-					class="pers-form__input"
-					id="perspective"
-					type="range"
-					min="40"
-					max="300"
-					v-model="compPres"
-				/>
-			</label>
-			<label v-if="showScale" class="pers-form__label" for="scale"
-				>Viewer size
-				<input
-					class="pers-form__input"
-					id="scale"
-					type="range"
-					min=".25"
-					max="1.5"
-					step="0.01"
-					v-model="compScale"
-				/>
-			</label>
-			<label v-if="showRotation" class="pers-form__label" for="rot-y"
-				>Rotate around
-				<input
-					class="pers-form__input"
-					id="rot-y"
-					type="range"
-					min="-60"
-					max="400"
-					v-model="compRotY"
-				/>
-			</label>
-			<label v-if="showAxleY" class="pers-form__label" for="axel-y"
-				>Horizon Plane (Viewer Height)
-				<input
-					class="pers-form__input"
-					id="axel-y"
-					type="range"
-					min="-5"
-					max="40"
-					v-model="compAxleY"
-				/>
-			</label>
-			<label v-if="showGridLine" class="pers-form__label" for="grid-line-y"
-				>Ground Plane
-				<input
-					class="pers-form__input"
-					id="grid-line-y"
-					type="range"
-					min="-5"
-					max="25"
-					step="1"
-					v-model="compGridLineY"
-				/>
-			</label>
+			<RangeField
+				v-if="showPerspective"
+				id="perspective"
+				label="Station Point (Wide or narrow)"
+				v-model="compPres"
+				:min="40"
+				:max="300"
+			/>
+			<RangeField
+				v-if="showScale"
+				id="scale"
+				label="Viewer size"
+				v-model="compScale"
+				:min="0.25"
+				:max="1.5"
+				:step="0.01"
+			/>
+			<RangeField
+				v-if="showRotation"
+				id="rot-y"
+				label="Rotate around"
+				v-model="compRotY"
+				:min="-60"
+				:max="400"
+			/>
+			<RangeField
+				v-if="showAxleY"
+				id="axel-y"
+				label="Horizon Plane (Viewer Height)"
+				v-model="compAxleY"
+				:min="-5"
+				:max="40"
+			/>
+			<RangeField
+				v-if="showGridLine"
+				id="grid-line-y"
+				label="Ground Plane"
+				v-model="compGridLineY"
+				:min="-5"
+				:max="25"
+				:step="1"
+			/>
 		</fieldset>
 	</div>
 </template>
@@ -309,17 +294,6 @@ $color-l-shape: hsl(35, 85%, 55%);
 	background-color: var(--color-sys-invert);
 	box-shadow: var(--shadow-md);
 	border-radius: var(--border-radius-xs);
-	&__label {
-		font-size: inherit;
-		padding: 0;
-		text-align: start;
-		display: inline-block;
-		margin-block-end: var(--space-xs);
-	}
-	&__input {
-		margin: 0;
-		padding: var(--space-2xs) 0;
-		width: 100%;
-	}
+	gap: var(--space-xs);
 }
 </style>
