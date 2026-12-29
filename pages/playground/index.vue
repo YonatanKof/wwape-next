@@ -31,11 +31,15 @@ usePlaygroundPage(
 	list-style: none;
 }
 
+.index-list li {
+	display: grid;
+	margin: 0;
+}
+
 .index-list a {
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-3xs);
-	height: 100%;
 	padding: var(--space-s);
 	border: none;
 	border-radius: var(--border-radius-sm);
