@@ -56,7 +56,11 @@ i {
 
 header {
 	height: var(--header-height);
+	min-height: var(--header-height);
 	@include flex-center;
+}
+nav a {
+	line-height: 1.25;
 }
 
 #last-name {
@@ -84,6 +88,7 @@ nav {
 		gap: var(--space-xs);
 		padding-block: var(--space-xs) var(--space-s);
 		height: unset;
+		min-height: calc(var(--space-2xl) + var(--space-xs) + 1.25em + var(--space-xs) + var(--space-s));
 	}
 
 	div {

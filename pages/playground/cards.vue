@@ -57,11 +57,11 @@ const flowchartSample = symbolData.slice(0, 4);
 						text2="See it in action"
 					/>
 				</PlaygroundSpecimen>
-				<PlaygroundSpecimen label="isOn: true" wide>
+				<PlaygroundSpecimen label="isOn: true, reserved typewriter slot" wide>
 					<IntroText
 						:is-on="true"
 						title="World Wide Ape"
-						text="The homepage greeting, including the typewriter line."
+						text="The homepage greeting, including the typewriter line. The greeting slot keeps a stable width so the wave emoji does not move while characters type."
 					/>
 				</PlaygroundSpecimen>
 			</div>

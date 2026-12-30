@@ -44,13 +44,14 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 </script>
 
 <template>
-	<NuxtLink :to="linkTo">
+	<NuxtLink :to="linkTo" class="carousel-link" :style="{ '--carousel-ratio': props.aspectRatio }">
 		<h5>{{ props.linkToDisplayText }}</h5>
 		<Carousel v-bind="carouselConfig">
 			<Slide v-for="(item, index) in contentData" :key="index">
 				<h6 v-if="withTitle">{{ item.title }}</h6>
 				<SizedImage
 					class="carousel-image"
+					fill
 					:eager="priority && index === 0"
 					:src="item.cover_image"
 					:alt="item.image_alt"
@@ -66,6 +67,15 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 </template>
 
 <style lang="scss">
+.carousel-link {
+	display: block;
+	width: 100%;
+}
+.carousel-link .carousel {
+	width: 100%;
+	aspect-ratio: var(--carousel-ratio, 1);
+	height: auto;
+}
 .carousel {
 	// vue3-carousel
 	--vc-pgn-active-color: var(--color-sys-main);
@@ -76,7 +86,6 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 	--vc-pgn-gap: calc(0.75 * var(--space-2xs));
 	--vc-png-bottom: var(--space-2xs);
 	box-shadow: var(--shadow-lg-stronger);
-	aspect-ratio: v-bind(aspectRatio);
 	border-radius: var(--border-radius-sm);
 	corner-shape: superellipse(2);
 	overflow: hidden;
@@ -104,9 +113,19 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 		}
 	}
 }
-.carousel .carousel-image.thumb-frame {
-	aspect-ratio: v-bind(aspectRatio);
+.carousel .carousel__viewport,
+.carousel .carousel__track,
+.carousel .carousel__slide {
 	height: 100%;
+}
+.carousel .carousel__slide {
+	width: 100%;
+	min-width: 100%;
+}
+.carousel .carousel-image.thumb-frame {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
 }
 .carousel .carousel-image .thumb-photo,
 .carousel .carousel-image .thumb-placeholder {

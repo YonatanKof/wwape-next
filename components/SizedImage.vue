@@ -31,6 +31,10 @@ const props = defineProps({
 		type: Boolean,
 		default: false,
 	},
+	fill: {
+		type: Boolean,
+		default: false,
+	},
 });
 
 defineOptions({ inheritAttrs: false });
@@ -46,7 +50,9 @@ const frameStyle = computed(() => {
 	const width = sized.value.width || props.width;
 	const height = sized.value.height || props.height;
 	const style = {};
-	if (width && height) style.aspectRatio = `${width} / ${height}`;
+	// Fill mode is for parents that already reserve a box (homepage carousels).
+	// Intrinsic ratios would otherwise fight that reserved geometry.
+	if (!props.fill && width && height) style.aspectRatio = `${width} / ${height}`;
 	if (averageColor.value) style.backgroundColor = averageColor.value;
 	return style;
 });
@@ -93,7 +99,7 @@ if (props.eager) {
 	<span
 		v-bind="$attrs"
 		class="thumb-frame"
-		:class="{ 'is-enhanced': enhanced }"
+		:class="{ 'is-enhanced': enhanced, 'is-fill': fill }"
 		:style="frameStyle"
 		:data-thumbhash="resolvedHash"
 	>
@@ -135,6 +141,15 @@ if (props.eager) {
 	display: block;
 	width: 100%;
 	height: auto;
+}
+.thumb-frame.is-fill {
+	width: 100%;
+	height: 100%;
+}
+.thumb-frame.is-fill .thumb-photo {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 .thumb-placeholder {
 	position: absolute;
