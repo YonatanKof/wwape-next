@@ -1,19 +1,15 @@
 <script setup lang="ts">
 import 'vue3-carousel/carousel.css';
 import { Carousel, Slide, Pagination } from 'vue3-carousel';
-import { thumbHashToDataURL } from 'thumbhash';
-import thumbhashMap from '~/assets/data/thumbhashes.json';
-
-type ThumbhashEntry = { hash: string; width: number; height: number };
-const hashMap = thumbhashMap as Record<string, ThumbhashEntry>;
+import { lookupThumbhash } from '~/composables/useThumbhash';
 
 const props = withDefaults(
 	defineProps<{
 		readonly contentData: Array<{
 			title: string;
 			cover_image: string;
-			cover_image_thumbhash: string;
-			cover_image_height: string;
+			cover_image_thumbhash?: string;
+			cover_image_height?: string;
 			image_alt: string;
 		}>;
 		readonly duration: number;
@@ -42,29 +38,9 @@ const carouselConfig = {
 	pauseAutoplayOnHover: true,
 };
 
-function base64ToBytes(b64: string): Uint8Array {
-	const bin =
-		typeof atob !== 'undefined'
-			? atob(b64)
-			: Buffer.from(b64, 'base64').toString('binary');
-	const out = new Uint8Array(bin.length);
-	for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-	return out;
+function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }) {
+	return lookupThumbhash(item.cover_image)?.hash ?? item.cover_image_thumbhash;
 }
-
-const priorityPlaceholder = computed(() => {
-	if (!props.priority) return undefined;
-	const src = props.contentData[0]?.cover_image;
-	const hash = src
-		? hashMap[src]?.hash ?? props.contentData[0]?.cover_image_thumbhash
-		: undefined;
-	if (!hash) return undefined;
-	try {
-		return thumbHashToDataURL(base64ToBytes(hash));
-	} catch {
-		return undefined;
-	}
-});
 </script>
 
 <template>
@@ -78,13 +54,8 @@ const priorityPlaceholder = computed(() => {
 					:eager="priority && index === 0"
 					:src="item.cover_image"
 					:alt="item.image_alt"
-					:thumbhash="hashMap[item.cover_image]?.hash ?? item.cover_image_thumbhash"
+					:thumbhash="coverHash(item)"
 					sizes="(max-width: 768px) 100vw, (max-width: 1024px) 55vw, 400px"
-					:style="
-						priority && index === 0 && priorityPlaceholder
-							? { backgroundImage: `url(${priorityPlaceholder})`, backgroundSize: 'cover' }
-							: undefined
-					"
 				/>
 			</Slide>
 			<template #addons>
@@ -133,12 +104,14 @@ const priorityPlaceholder = computed(() => {
 		}
 	}
 }
-// .carousel__slide {
-// 	display: flex;
-// 	flex-direction: column;
-// }
-.carousel-image {
+.carousel .carousel-image.thumb-frame {
 	aspect-ratio: v-bind(aspectRatio);
+	height: 100%;
+}
+.carousel .carousel-image .thumb-photo,
+.carousel .carousel-image .thumb-placeholder {
+	width: 100%;
+	height: 100%;
 	object-fit: cover;
 }
 </style>

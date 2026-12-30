@@ -1,16 +1,16 @@
 <script setup>
-import thumbhashMap from '~/assets/data/thumbhashes.json';
+import { lookupThumbhash } from '~/composables/useThumbhash';
 import { useWebHaptics } from 'web-haptics/vue';
 const { trigger } = useWebHaptics();
 
 function coverHash(src) {
-	return thumbhashMap[src]?.hash ?? undefined;
+	return lookupThumbhash(src)?.hash ?? undefined;
 }
 function coverHeight(src, fallback) {
-	return thumbhashMap[src]?.height ?? fallback;
+	return lookupThumbhash(src)?.height ?? fallback;
 }
 function coverRatio(src) {
-	const entry = thumbhashMap[src];
+	const entry = lookupThumbhash(src);
 	if (!entry) return undefined;
 	return entry.width / entry.height;
 }
@@ -132,7 +132,7 @@ p {
 		font-size: var(--step--2);
 	}
 }
-img {
+:deep(img) {
 	border-radius: unset;
 }
 a {

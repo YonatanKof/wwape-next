@@ -40,7 +40,7 @@ const emit = defineEmits<{
 			<hr />
 			<p>{{ props.description }}</p>
 		</div>
-		<UnLazyImage class="that-image" thumbhash="fggCBYBS1Ttwdmhudsh4k86ftdgI" :src="props.bigImage" :alt="`The ` + props.title + ` symbol in use - ` + props.shape" height="347.733" auto-sizes/>
+		<SizedImage class="that-image" :src="props.bigImage" :alt="`The ` + props.title + ` symbol in use - ` + props.shape" sizes="100vw" />
 		<button class="modal-btn" @click="emit('confirm')">Got it</button>
 	</VueFinalModal>
 </template>

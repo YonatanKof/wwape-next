@@ -8,9 +8,9 @@ usePlaygroundPage(
 <template>
 	<PlaygroundShell
 		title="Images"
-		note="Sources are existing public files. LazyImg and BaseImage open FullScreenModal on click."
+		note="Sources are existing public files. LazyImg and BaseImage open FullScreenModal on click. Placeholders are ThumbHashes generated from those files during dev and build."
 	>
-		<PlaygroundSection title="PriorityCover" note="Eager cover used for the first cards and article headers. SVG covers keep their viewBox size.">
+		<PlaygroundSection title="PriorityCover" note="Eager cover used for the first cards and article headers. Raster covers keep a ThumbHash average color until the photo paints. SVG covers keep their viewBox size.">
 			<div class="pg-grid">
 				<PlaygroundSpecimen label="raster: /posts/design-tokens/design-tokens.webp">
 					<PriorityCover
@@ -29,9 +29,9 @@ usePlaygroundPage(
 			</div>
 		</PlaygroundSection>
 
-		<PlaygroundSection title="SizedImage" note="Lazy UnLazyImage by default. eager uses a native img and preloads.">
+		<PlaygroundSection title="SizedImage" note="Lazy by default, with a client-decoded ThumbHash placeholder and fade-in. eager uses the real src immediately and preloads.">
 			<div class="pg-grid">
-				<PlaygroundSpecimen label="lazy, thumbhash from the map">
+				<PlaygroundSpecimen label="lazy, thumbhash from the generated map">
 					<SizedImage
 						src="/designs/hanuman-langur-skull/hanuman-langur-skull-tn.webp"
 						alt="Outlined Hanuman Langur Skull"
@@ -43,6 +43,13 @@ usePlaygroundPage(
 						eager
 						src="/posts/hwb-colors/hwb-colors.webp"
 						alt="The HWB color wheel depiction"
+						sizes="(max-width: 640px) 100vw, 420px"
+					/>
+				</PlaygroundSpecimen>
+				<PlaygroundSpecimen label="missing file fallback, no hash">
+					<SizedImage
+						src="/missing.svg"
+						alt="Missing image fallback"
 						sizes="(max-width: 640px) 100vw, 420px"
 					/>
 				</PlaygroundSpecimen>
@@ -67,7 +74,7 @@ usePlaygroundPage(
 			</div>
 		</PlaygroundSection>
 
-		<PlaygroundSection title="BaseImage" note="Older content image with a NuxtImg placeholder. Still used on the HWB post.">
+		<PlaygroundSection title="BaseImage" note="Older content image, now using the same ThumbHash placeholder path. Still used on the HWB post.">
 			<PlaygroundSpecimen label="src, alt, width, height, desc" wide>
 				<BaseImage
 					src="/posts/hwb-colors/hwb-colors-model.webp"

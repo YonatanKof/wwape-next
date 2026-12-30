@@ -28,15 +28,9 @@ A website by Yonatan Ben Knaan
 
 ## Image workflow
 
-Blur placeholders (thumbhash map) and image dimensions are generated automatically from images in `public/`.
+ThumbHash placeholders and image dimensions are generated automatically from images in `public/` during `npm run dev` and `npm run build`. Add a `-tn.webp` file and a `cover_image` frontmatter line as before. No extra authoring step is required.
 
-**After adding or replacing an image:**
-
-```bash
-npm run thumbhash
-```
-
-Skips already-processed images. Use `--force` to rebuild all.
+`npm run thumbhash` remains available as a debug helper and writes `assets/data/thumbhashes.json`.
 
 ### `::lazy-img` component
 
@@ -69,7 +63,7 @@ Caption renders with `v-html` — links, bold, and code can be used:
 
 ### Cover images
 
-Set `cover_image` in front matter — thumbhash and height are looked up automatically from `thumbhash map.json`:
+Set `cover_image` in front matter. Thumbhash and height are looked up automatically from the generated map:
 
 ```yaml
 cover_image: '/designs/my-work/my-work-tn.webp'

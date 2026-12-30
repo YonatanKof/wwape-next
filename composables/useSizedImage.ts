@@ -1,8 +1,5 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue';
-import thumbhashMap from '~/assets/data/thumbhashes.json';
-
-type ThumbhashEntry = { hash: string; width: number; height: number };
-const map = thumbhashMap as Record<string, ThumbhashEntry>;
+import { lookupThumbhash } from '~/composables/useThumbhash';
 
 // Steps below the file's own width. The intrinsic width is always included,
 // and nothing larger is requested, so a thumbnail is never upscaled.
@@ -20,7 +17,7 @@ export function useSizedImage(src: MaybeRefOrGetter<string | undefined>, sizes: 
 	return computed(() => {
 		const path = toValue(src);
 		const sizeAttr = toValue(sizes);
-		const entry = path ? map[path] : undefined;
+		const entry = lookupThumbhash(path);
 		const intrinsic = entry?.width;
 		const height = entry?.height;
 		const raster = !!path && /\.(png|jpe?g|webp|avif)($|\?)/i.test(path);

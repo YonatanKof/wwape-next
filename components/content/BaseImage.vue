@@ -1,6 +1,7 @@
 <script setup>
 import { useModal } from 'vue-final-modal';
 import Modal from '~/components/FullScreenModal.vue';
+import { lookupThumbhash } from '~/composables/useThumbhash';
 
 const props = defineProps({
 	src: {
@@ -50,6 +51,8 @@ const props = defineProps({
 	},
 });
 
+const hash = computed(() => lookupThumbhash(props.src)?.hash);
+
 const { open, close } = useModal({
 	component: Modal,
 	attrs: {
@@ -64,21 +67,20 @@ const { open, close } = useModal({
 </script>
 <template>
 	<span class="lazy-img" @click="open" @keyup.enter="open">
-		<NuxtImg
-			@click="open"
-			@keyup.enter="open"
+		<SizedImage
 			:alt="alt"
 			:src="src"
-			sizes="xs:300px sm:600px md:900px"
-			:placeholder="[Math.round(width / 10), Math.round(height / 10), 50, 5]"
-			loading="lazy"
+			:thumbhash="hash"
+			:width="width"
+			:height="height"
+			sizes="(max-width: 880px) 100vw, 880px"
 		/>
 		<em v-if="desc" v-html="desc"></em>
 	</span>
 </template>
 
 <style lang="scss" scoped>
-img {
+:deep(img) {
 	border-radius: v-bind(borderRadius);
 	filter: drop-shadow(0 var(--space-2xs) var(--space-2xs) var(--color-black-dis));
 	margin-inline-start: v-bind(marginInlineStart);
