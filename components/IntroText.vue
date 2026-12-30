@@ -33,10 +33,13 @@ h1 {
 p {
 	max-width: 62ch;
 	margin-block-end: var(--space-2xs);
-	min-height: 1.5em;
 	&:last-child {
 		margin-block-end: 0;
 	}
+}
+p:has(.say-hi) {
+	height: 1.5em;
+	overflow: hidden;
 }
 div {
 	margin-block-end: var(--space-l);

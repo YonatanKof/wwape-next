@@ -88,7 +88,7 @@ nav {
 		gap: var(--space-xs);
 		padding-block: var(--space-xs) var(--space-s);
 		height: unset;
-		min-height: calc(var(--space-2xl) + var(--space-xs) + 1.25em + var(--space-xs) + var(--space-s));
+		min-height: unset;
 	}
 
 	div {

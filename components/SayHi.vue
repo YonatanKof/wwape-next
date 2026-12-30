@@ -37,17 +37,19 @@ const greetings = [
 <style scoped>
 .say-hi {
 	display: inline-flex;
-	align-items: baseline;
+	align-items: center;
 	gap: 0.35em;
+	height: 1.5em;
 	max-width: 100%;
-	min-height: 1.5em;
+	overflow: hidden;
 	white-space: nowrap;
+	vertical-align: bottom;
 }
 .say-hi__slot {
 	display: inline-grid;
-	align-items: baseline;
+	align-items: center;
 	justify-items: start;
-	min-height: 1.5em;
+	height: 1.5em;
 }
 .say-hi__sizer,
 .say-hi__slot :deep(#typewriter) {
@@ -63,20 +65,20 @@ const greetings = [
 	white-space: nowrap;
 }
 .say-hi__slot :deep(#typewriter) {
-	display: inline-flex;
-	align-items: baseline;
-	min-height: 1.5em;
+	display: inline-flex !important;
+	flex-wrap: nowrap;
+	align-items: center;
+	height: 1.5em;
+	white-space: nowrap;
 }
-.say-hi__slot :deep(.Typewriter__wrapper) {
-	display: inline-block;
-	min-height: 1.5em;
-}
+.say-hi__slot :deep(.Typewriter__wrapper),
 .say-hi__slot :deep(.Typewriter__cursor) {
-	display: inline-block;
-	width: 0.6em;
+	display: inline !important;
+	height: auto;
 	margin: 0;
 }
 .say-hi__wave {
 	flex: none;
+	line-height: 1.5em;
 }
 </style>
