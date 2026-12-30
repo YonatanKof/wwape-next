@@ -5,207 +5,184 @@ const props = defineProps({
 		default: undefined,
 	},
 });
-const sizes = 'xs:400px sm:800px';
 </script>
 <template>
 	<div>
-		<NuxtImg
-			loading="lazy"
-			width="1165"
-			height="651"
-			:sizes="sizes"
+		<SizedImage
 			class="sections sections-hover"
 			src="/work/pepperi-page-builder/build/sections-hover.webp"
-			:placeholder="[116, 65, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="1165"
 			height="651"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="sections"
 			src="/work/pepperi-page-builder/build/sections.webp"
-			:placeholder="[116, 65, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="1165"
 			height="651"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="sections g4"
 			src="/work/pepperi-page-builder/build/section-gallery-4.webp"
-			:placeholder="[116, 65, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="1165"
 			height="651"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="sections g6"
 			src="/work/pepperi-page-builder/build/section-gallery-6.webp"
-			:placeholder="[116, 65, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="1165"
 			height="651"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="sections ss-i1"
 			src="/work/pepperi-page-builder/build/ss-i1.webp"
-			:placeholder="[116, 65, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="1165"
 			height="651"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="sections ss-i2"
 			src="/work/pepperi-page-builder/build/ss-i2.webp"
-			:placeholder="[116, 65, 50, 5]"
+			alt=""
+			width="1165"
+			height="651"
+			sizes="(max-width: 880px) 100vw, 800px"
 		/>
-		<NuxtImg
-			loading="lazy"
-			width="272"
-			height="318"
-			:sizes="sizes"
+		<SizedImage
 			class="img title"
 			src="/work/pepperi-page-builder/build/editor-title.webp"
-			:placeholder="[27, 31, 50, 5]"
+			alt=""
+			width="272"
+			height="318"
+			sizes="(max-width: 880px) 100vw, 800px"
 		/>
-		<NuxtImg
-			loading="lazy"
-			width="136"
-			height="214"
-			:sizes="sizes"
+		<SizedImage
 			class="img arrow-title"
 			src="/misc/arrow-1.webp"
-			:placeholder="[14, 21, 50, 1]"
+			alt=""
+			width="136"
+			height="214"
+			sizes="(max-width: 880px) 100vw, 800px"
 		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="352"
-			:sizes="sizes"
+		<SizedImage
 			class="img image"
 			src="/work/pepperi-page-builder/build/editor-image.webp"
-			:placeholder="[28, 35, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="288"
 			height="352"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="img image image-hover"
 			src="/work/pepperi-page-builder/build/editor-image-hover.webp"
-			:placeholder="[28, 35, 50, 5]"
+			alt=""
+			width="288"
+			height="352"
+			sizes="(max-width: 880px) 100vw, 800px"
 		/>
-		<NuxtImg
-			loading="lazy"
-			width="364"
-			height="302"
-			:sizes="sizes"
+		<SizedImage
 			class="img arrow-image"
 			src="/misc/arrow-2.webp"
-			:placeholder="[36, 30, 50, 1]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="194"
-			:sizes="sizes"
-			class="img padding"
-			src="/work/pepperi-page-builder/build/editor-padding.webp"
-			:placeholder="[28, 19, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="136"
-			height="214"
-			:sizes="sizes"
-			class="img arrow-padding"
-			src="/misc/arrow-1.webp"
-			:placeholder="[14, 21, 50, 1]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="392"
-			:sizes="sizes"
-			class="img arrows"
-			src="/work/pepperi-page-builder/build/editor-arrows.webp"
-			:placeholder="[28, 39, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="136"
-			height="214"
-			:sizes="sizes"
-			class="img arrow-arrows"
-			src="/misc/arrow-1.webp"
-			:placeholder="[14, 21, 50, 1]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="400"
-			:sizes="sizes"
-			class="img controllers"
-			src="/work/pepperi-page-builder/build/editor-controllers.webp"
-			:placeholder="[28, 40, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="716"
-			height="356"
-			:sizes="sizes"
-			class="img arrow-controllers"
-			src="/misc/arrow-3.webp"
-			:placeholder="[72, 36, 50, 1]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="218"
-			:sizes="sizes"
-			class="img layout"
-			src="/work/pepperi-page-builder/build/editor-layout.webp"
-			:placeholder="[28, 21, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="218"
-			:sizes="sizes"
-			class="img layout l3"
-			src="/work/pepperi-page-builder/build/editor-layout-slide.webp"
-			:placeholder="[28, 21, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="364"
 			height="302"
-			:sizes="sizes"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img padding"
+			src="/work/pepperi-page-builder/build/editor-padding.webp"
+			alt=""
+			width="288"
+			height="194"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img arrow-padding"
+			src="/misc/arrow-1.webp"
+			alt=""
+			width="136"
+			height="214"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img arrows"
+			src="/work/pepperi-page-builder/build/editor-arrows.webp"
+			alt=""
+			width="288"
+			height="392"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img arrow-arrows"
+			src="/misc/arrow-1.webp"
+			alt=""
+			width="136"
+			height="214"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img controllers"
+			src="/work/pepperi-page-builder/build/editor-controllers.webp"
+			alt=""
+			width="288"
+			height="400"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img arrow-controllers"
+			src="/misc/arrow-3.webp"
+			alt=""
+			width="716"
+			height="356"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img layout"
+			src="/work/pepperi-page-builder/build/editor-layout.webp"
+			alt=""
+			width="288"
+			height="218"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
+			class="img layout l3"
+			src="/work/pepperi-page-builder/build/editor-layout-slide.webp"
+			alt=""
+			width="288"
+			height="218"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="img arrow-layout"
 			src="/misc/arrow-2.webp"
-			:placeholder="[36, 30, 50, 1]"
+			alt=""
+			width="364"
+			height="302"
+			sizes="(max-width: 880px) 100vw, 800px"
 		/>
-		<NuxtImg
-			loading="lazy"
-			width="288"
-			height="422"
-			:sizes="sizes"
+		<SizedImage
 			class="img blocks"
 			src="/work/pepperi-page-builder/build/editor-blocks.webp"
-			:placeholder="[28, 42, 50, 5]"
-		/>
-		<NuxtImg
-			loading="lazy"
+			alt=""
 			width="288"
-			height="64"
-			:sizes="sizes"
+			height="422"
+			sizes="(max-width: 880px) 100vw, 800px"
+		/>
+		<SizedImage
 			class="img drag-block"
 			src="/work/pepperi-page-builder/build/drag-block.webp"
-			:placeholder="[28, 6, 50, 5]"
+			alt=""
+			width="288"
+			height="64"
+			sizes="(max-width: 880px) 100vw, 800px"
 		/>
 	</div>
 </template>
@@ -291,6 +268,7 @@ div {
 		transform: rotate3d(4, 3, -2, 0deg) translateZ(0)  scale(1);
 	}
 }
+.thumb-frame,
 img {
 	margin: unset !important;
 	border-radius: var(--border-radius-xs);

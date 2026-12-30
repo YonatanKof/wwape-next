@@ -25,3 +25,6 @@ logs
 
 # Local Netlify folder
 .netlify
+
+# Optional debug output from npm run thumbhash. Dev and build generate hashes automatically.
+assets/data/thumbhashes.json

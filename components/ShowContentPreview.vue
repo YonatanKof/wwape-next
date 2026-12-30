@@ -28,15 +28,14 @@ const props = withDefaults(
 				</span>
 			</div>
 			<div class="preview-block">
-				<NuxtImg
+				<SizedImage
 					class="preview-img"
 					v-if="!isLink"
 					v-for="(image, index) in contentData"
 					:key="index"
 					:src="image.social_image"
 					:alt="image.image_alt"
-					:placeholder="[600, 315, 20, 20]"
-					fit="cover"
+					sizes="(max-width: 640px) 50vw, 200px"
 					width="600"
 					height="315"
 				/>

@@ -3,7 +3,7 @@ import { withTrailingSlash, withLeadingSlash, joinURL } from 'ufo';
 import { useRuntimeConfig, computed } from '#imports';
 import { useModal } from 'vue-final-modal';
 import Modal from '~/components/FullScreenModal.vue';
-import thumbhashMap from '~/assets/data/thumbhashes.json';
+import { lookupThumbhash } from '~/composables/useThumbhash';
 
 const props = defineProps({
 	src: {
@@ -46,15 +46,7 @@ const refinedSrc = computed(() => {
 	return props.src;
 });
 
-type ThumbhashEntry = { hash: string; width: number; height: number };
-const map = thumbhashMap as Record<string, ThumbhashEntry>;
-
-const resolvedThumbhash = computed(() => props.thumbhash ?? map[props.src ?? '']?.hash ?? undefined);
-
-const resolvedPlaceholderRatio = computed(() => {
-	const entry = map[props.src ?? ''];
-	return entry ? entry.width / entry.height : undefined;
-});
+const resolvedThumbhash = computed(() => props.thumbhash ?? lookupThumbhash(props.src)?.hash);
 
 const { open, close } = useModal({
 	component: Modal,
@@ -77,7 +69,6 @@ const { open, close } = useModal({
 			:width="width"
 			:height="height"
 			sizes="(max-width: 880px) 100vw, 880px"
-			:style="resolvedPlaceholderRatio ? { aspectRatio: resolvedPlaceholderRatio } : undefined"
 		/>
 		<em v-if="desc" v-html="desc"></em>
 	</span>
