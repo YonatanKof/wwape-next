@@ -61,7 +61,7 @@ const flowchartSample = symbolData.slice(0, 4);
 					<IntroText
 						:is-on="true"
 						title="World Wide Ape"
-						text="The homepage greeting, including the typewriter line."
+						text="The homepage greeting, including the typewriter line. The wave emoji sits next to the typed text and moves with it. The greeting line keeps a fixed height so the rest of the page does not shift."
 					/>
 				</PlaygroundSpecimen>
 			</div>

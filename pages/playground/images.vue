@@ -29,7 +29,7 @@ usePlaygroundPage(
 			</div>
 		</PlaygroundSection>
 
-		<PlaygroundSection title="SizedImage" note="Lazy by default, with a client-decoded ThumbHash placeholder and fade-in. eager uses the real src immediately and preloads.">
+		<PlaygroundSection title="SizedImage" note="Lazy by default, with a client-decoded ThumbHash placeholder and fade-in. eager uses the real src immediately and preloads. fill stretches the frame to a parent box, which homepage carousels use.">
 			<div class="pg-grid">
 				<PlaygroundSpecimen label="lazy, thumbhash from the generated map">
 					<SizedImage
@@ -52,6 +52,16 @@ usePlaygroundPage(
 						alt="Missing image fallback"
 						sizes="(max-width: 640px) 100vw, 420px"
 					/>
+				</PlaygroundSpecimen>
+				<PlaygroundSpecimen label="fill true, parent box 4 / 3">
+					<div class="fill-box">
+						<SizedImage
+							fill
+							src="/posts/design-tokens/design-tokens.webp"
+							alt="Design Tokens cover filling a reserved box"
+							sizes="(max-width: 640px) 100vw, 420px"
+						/>
+					</div>
 				</PlaygroundSpecimen>
 			</div>
 		</PlaygroundSection>
@@ -87,3 +97,11 @@ usePlaygroundPage(
 		</PlaygroundSection>
 	</PlaygroundShell>
 </template>
+
+<style scoped>
+.fill-box {
+	aspect-ratio: 4 / 3;
+	width: 100%;
+	overflow: hidden;
+}
+</style>

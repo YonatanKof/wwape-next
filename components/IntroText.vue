@@ -28,6 +28,7 @@ const props = defineProps({
 <style lang="scss" scoped>
 h1 {
 	margin-block-end: var(--space-s);
+	min-height: 1.125em;
 }
 p {
 	max-width: 62ch;
@@ -35,6 +36,10 @@ p {
 	&:last-child {
 		margin-block-end: 0;
 	}
+}
+p:has(.say-hi) {
+	height: 1.5em;
+	overflow: hidden;
 }
 div {
 	margin-block-end: var(--space-l);

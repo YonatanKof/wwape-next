@@ -1,9 +1,28 @@
 <script setup>
 import { ModalsContainer } from 'vue-final-modal';
+import recursiveFont from '~/assets/fonts/Recursive_VF_1.085--english_basic--CASL0_wght300-800.woff2?url';
+import shantellFont from '~/assets/fonts/ShantellSans[BNCE,INFM,SPAC,ital,wght].woff2?url';
+
 useHead({
 	meta: [
 		{ name: 'google-site-verification', content: 'BT5cxk7V5QYzpwQdodAb49ZrNuxGDvD4lii_fgV-uZE' },
 		{ name: 'msvalidate.01', content: '3557D72FD47371EEA2248ADDA0463742' },
+	],
+	link: [
+		{
+			rel: 'preload',
+			href: recursiveFont,
+			as: 'font',
+			type: 'font/woff2',
+			crossorigin: 'anonymous',
+		},
+		{
+			rel: 'preload',
+			href: shantellFont,
+			as: 'font',
+			type: 'font/woff2',
+			crossorigin: 'anonymous',
+		},
 	],
 });
 </script>

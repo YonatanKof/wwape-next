@@ -20,7 +20,7 @@ const { data: work } = await useContentData('playground-carousel-work', () =>
 <template>
 	<PlaygroundShell
 		title="Carousel"
-		note="Each carousel is a NuxtLink, same as the homepage. Hover to pause autoplay and reveal the overlay label."
+		note="Each carousel is a NuxtLink, same as the homepage. The frame keeps a reserved aspect ratio before and after hydration. Hover to pause autoplay and reveal the overlay label."
 	>
 		<div class="pg-grid">
 			<PlaygroundSpecimen label="design: withTitle, priority, aspectRatio 9 / 10, duration 3333">
