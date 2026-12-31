@@ -1,4 +1,5 @@
 <script setup>
+import MasonryWall from '@yeger/vue-masonry-wall';
 import { lookupThumbhash } from '~/composables/useThumbhash';
 import { useWebHaptics } from 'web-haptics/vue';
 const { trigger } = useWebHaptics();
@@ -53,7 +54,7 @@ const { $formatDate } = useNuxtApp();
 </script>
 
 <template>
-	<masonry-wall
+	<MasonryWall
 		:items="designData"
 		:ssr-columns="2"
 		:column-width="masonryColumnWidth"
@@ -84,7 +85,7 @@ const { $formatDate } = useNuxtApp();
 			</NuxtLink>
 
 			<div v-else>
-				<FlowChartItem
+				<LazyFlowChartItem
 					:modalTitle="item.name"
 					:modalDescription="item.description"
 					:modalShape="item.shape"
@@ -93,7 +94,7 @@ const { $formatDate } = useNuxtApp();
 				/>
 			</div>
 		</template>
-	</masonry-wall>
+	</MasonryWall>
 </template>
 
 <style lang="scss" scoped>

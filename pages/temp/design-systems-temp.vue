@@ -2,8 +2,11 @@
 definePageMeta({
 	layout: 'simple',
 });
-import { ModalsContainer, useModal } from 'vue-final-modal';
+import { useModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
 import Modal from '~/components/ModalMelio.vue';
+
+ensureVfm();
 
 const config = useRuntimeConfig();
 const nuxtApp = useNuxtApp();
@@ -25,6 +28,7 @@ const { open, close } = useModal({
 });
 </script>
 <template>
+	<ModalsHost />
 	<section>
 		<h1>Design Systems</h1>
 		<blockquote>Unifying the Product, Dev, and Brand teams with tech & Design-Thinking</blockquote>
