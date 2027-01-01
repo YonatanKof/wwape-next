@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { useModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
 import Modal from '~/components/FlowChartModal.vue';
+
+ensureVfm();
 const props = defineProps({
 	modalTitle: {
 		type: String,
@@ -35,6 +38,7 @@ const { open, close } = useModal({
 
 <template>
 	<div>
+		<ModalsHost />
 		<article @click="open" @keyup.enter="open" tabindex="0">
 			<div class="card-item-content">
 				<h3 id="title">{{ modalTitle }}</h3>

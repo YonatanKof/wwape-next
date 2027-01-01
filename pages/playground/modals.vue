@@ -1,5 +1,6 @@
 <script setup>
 import { useModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
 import FlowChartModal from '~/components/FlowChartModal.vue';
 import ModalMelio from '~/components/ModalMelio.vue';
 import FullScreenModal from '~/components/FullScreenModal.vue';
@@ -9,6 +10,8 @@ usePlaygroundPage(
 	'Modals',
 	'FlowChartModal, ModalMelio, and FullScreenModal from WWApe, opened with the same vue-final-modal setup as the site.',
 );
+
+ensureVfm();
 
 const symbol = symbolData[0];
 
@@ -48,6 +51,7 @@ const { open: openFull, close: closeFull } = useModal({
 </script>
 
 <template>
+	<ModalsHost />
 	<PlaygroundShell
 		title="Modals"
 		note="Open each dialog, then close it with the action button, overlay, Escape, or a downward swipe on a small screen."

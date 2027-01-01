@@ -1,5 +1,4 @@
 <script setup>
-import { ModalsContainer } from 'vue-final-modal';
 import recursiveFont from '~/assets/fonts/Recursive_VF_1.085--english_basic--CASL0_wght300-800.woff2?url';
 import shantellFont from '~/assets/fonts/ShantellSans[BNCE,INFM,SPAC,ital,wght].woff2?url';
 
@@ -31,7 +30,6 @@ useHead({
 	<main class="main-app">	
 		<AppHeader />
 		<NuxtPage />
-		<ModalsContainer />
 		<AppFooter />
 	</main>
 </template>

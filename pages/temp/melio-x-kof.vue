@@ -2,8 +2,11 @@
 definePageMeta({
 	layout: 'simple',
 });
-import { ModalsContainer, useModal } from 'vue-final-modal';
+import { useModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
 import Modal from '~/components/ModalMelio.vue';
+
+ensureVfm();
 
 const config = useRuntimeConfig();
 const nuxtApp = useNuxtApp();
@@ -24,6 +27,7 @@ const { open, close } = useModal({
 });
 </script>
 <template>
+	<ModalsHost />
 	<section>
 		<h1>Melio × Kof</h1>
 		<p><i>Hi Guy</i> 👋 we know each other from back in the <em>Matnas Interactive</em> days.</p>

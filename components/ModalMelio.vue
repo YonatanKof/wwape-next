@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { VueFinalModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
+
+ensureVfm();
 
 const emit = defineEmits<{
 	(e: 'confirm'): void;

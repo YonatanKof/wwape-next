@@ -1,6 +1,9 @@
 <script setup>
-import { ModalsContainer, useModal } from 'vue-final-modal';
+import { useModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
 import Modal from '~/components/FullScreenModal.vue';
+
+ensureVfm();
 
 const props = defineProps({
 	img1: {
@@ -37,6 +40,7 @@ const { open, close } = useModal({
 });
 </script>
 <template>
+	<ModalsHost />
 	<span>
 		<div @click="open" @keyup.enter="open">
 			<NuxtImg vi-if="img1" class="img1" :src="img1" />

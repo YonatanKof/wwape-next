@@ -79,7 +79,6 @@ export default defineNuxtConfig({
 	devtools: { enabled: true },
 	css: [
 		'~/assets/styles/style.scss',
-		'vue-final-modal/style.css',
 		'~/assets/styles/reset.scss',
 		'~/assets/styles/tokens.scss',
 		'~/assets/styles/utopia.scss',

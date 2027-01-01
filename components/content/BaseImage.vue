@@ -1,6 +1,9 @@
 <script setup>
 import { useModal } from 'vue-final-modal';
+import { ensureVfm } from '~/composables/ensureVfm';
 import Modal from '~/components/FullScreenModal.vue';
+
+ensureVfm();
 import { lookupThumbhash } from '~/composables/useThumbhash';
 
 const props = defineProps({
@@ -66,6 +69,7 @@ const { open, close } = useModal({
 });
 </script>
 <template>
+	<ModalsHost />
 	<span class="lazy-img" @click="open" @keyup.enter="open">
 		<SizedImage
 			:alt="alt"
