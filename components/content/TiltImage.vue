@@ -48,14 +48,7 @@ function imageAlt(index) {
 <template>
 	<ModalsHost />
 	<span>
-		<div
-			role="button"
-			tabindex="0"
-			:aria-label="desc || alt || 'Open image preview'"
-			@click="open"
-			@keydown.enter.prevent="open"
-			@keydown.space.prevent="open"
-		>
+		<div @click="open" @keyup.enter="open">
 			<NuxtImg v-if="img1" class="img1" :src="img1" :alt="imageAlt(1)" />
 			<NuxtImg v-if="img2" class="img2" :src="img2" :alt="imageAlt(2)" />
 			<NuxtImg v-if="img3" class="img3" :src="img3" :alt="imageAlt(3)" />
@@ -76,7 +69,6 @@ span {
 	padding: var(--space-xs);
 }
 div {
-	@include focus();
 	cursor: pointer;
 	display: grid;
 	grid-template-columns: repeat(12, 1fr);
