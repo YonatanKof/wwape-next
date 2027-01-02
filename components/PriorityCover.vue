@@ -41,20 +41,48 @@ const ratioStyle = computed(() => {
 		style.aspectRatio = `${box.value.width} / ${box.value.height}`;
 	}
 	const color = thumbhashAverageColor(entry.value?.hash);
-	if (color) style.backgroundColor = color;
+	if (!loaded.value && color) style.backgroundColor = color;
 	return style;
 });
 
+const photo = ref(null);
 const placeholderUrl = ref();
 const loaded = ref(false);
 
-onMounted(() => {
-	placeholderUrl.value = decodeThumbhashPlaceholder(entry.value?.hash);
-});
+function photoElement() {
+	const value = photo.value;
+	if (!value) return null;
+	if (value instanceof HTMLImageElement) return value;
+	const root = value.$el;
+	if (root instanceof HTMLImageElement) return root;
+	return root?.querySelector?.('img') ?? null;
+}
 
-function onLoad() {
+function markLoaded() {
 	loaded.value = true;
 }
+
+function onLoad() {
+	markLoaded();
+}
+
+function syncLoadedFromPhoto() {
+	const img = photoElement();
+	if (img?.complete && img.naturalWidth > 0) {
+		markLoaded();
+		return true;
+	}
+	return false;
+}
+
+onMounted(() => {
+	placeholderUrl.value = decodeThumbhashPlaceholder(entry.value?.hash);
+	if (!syncLoadedFromPhoto()) {
+		requestAnimationFrame(() => {
+			syncLoadedFromPhoto();
+		});
+	}
+});
 
 if (isSvg.value) {
 	useHead({
@@ -87,17 +115,19 @@ if (isSvg.value) {
 		v-else
 		v-bind="$attrs"
 		class="thumb-frame"
+		:class="{ 'is-loaded': loaded }"
 		:style="ratioStyle"
 		:data-thumbhash="entry?.hash"
 	>
 		<img
-			v-if="placeholderUrl"
+			v-if="placeholderUrl && !loaded"
 			class="thumb-placeholder"
 			:src="placeholderUrl"
 			alt=""
 			aria-hidden="true"
 		/>
 		<NuxtImg
+			ref="photo"
 			class="thumb-photo"
 			:class="{ 'is-loaded': loaded }"
 			:src="src"
@@ -122,6 +152,9 @@ if (isSvg.value) {
 	display: block;
 	width: 100%;
 	overflow: hidden;
+}
+.thumb-frame.is-loaded {
+	background-color: transparent;
 }
 .thumb-placeholder,
 .thumb-photo {

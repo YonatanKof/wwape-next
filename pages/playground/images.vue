@@ -10,7 +10,7 @@ usePlaygroundPage(
 		title="Images"
 		note="Sources are existing public files. LazyImg and BaseImage open FullScreenModal on click. Placeholders are ThumbHashes generated from those files during dev and build."
 	>
-		<PlaygroundSection title="PriorityCover" note="Eager cover used for the first cards and article headers. Raster covers keep a ThumbHash average color until the photo paints. SVG covers keep their viewBox size.">
+		<PlaygroundSection title="PriorityCover" note="Eager cover used for the first cards and article headers. Raster covers keep a ThumbHash average color until the photo paints, then drop the placeholder and background. SVG covers keep their viewBox size.">
 			<div class="pg-grid">
 				<PlaygroundSpecimen label="raster: /posts/design-tokens/design-tokens.webp">
 					<PriorityCover
@@ -29,7 +29,7 @@ usePlaygroundPage(
 			</div>
 		</PlaygroundSection>
 
-		<PlaygroundSection title="SizedImage" note="Lazy by default, with a client-decoded ThumbHash placeholder and fade-in. eager uses the real src immediately and preloads. fill stretches the frame to a parent box, which homepage carousels use.">
+		<PlaygroundSection title="SizedImage" note="Lazy by default, with a client-decoded ThumbHash placeholder and fade-in. eager uses the real src immediately and preloads. fill stretches the frame to a parent box, which homepage carousels use. After load, the placeholder and average-color background are removed so transparent pixels show the page.">
 			<div class="pg-grid">
 				<PlaygroundSpecimen label="lazy, thumbhash from the generated map">
 					<SizedImage
@@ -59,6 +59,15 @@ usePlaygroundPage(
 							fill
 							src="/posts/design-tokens/design-tokens.webp"
 							alt="Design Tokens cover filling a reserved box"
+							sizes="(max-width: 640px) 100vw, 420px"
+						/>
+					</div>
+				</PlaygroundSpecimen>
+				<PlaygroundSpecimen label="transparent WebP: /posts/hwb-colors/hwb-colors-model.webp">
+					<div class="transparent-stage">
+						<SizedImage
+							src="/posts/hwb-colors/hwb-colors-model.webp"
+							alt="HWB color wheel with a transparent background"
 							sizes="(max-width: 640px) 100vw, 420px"
 						/>
 					</div>
@@ -103,5 +112,15 @@ usePlaygroundPage(
 	aspect-ratio: 4 / 3;
 	width: 100%;
 	overflow: hidden;
+}
+.transparent-stage {
+	background-color: var(--color-sys-invert-main);
+	background-image:
+		linear-gradient(45deg, var(--color-sys-dis) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--color-sys-dis) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-sys-dis) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-sys-dis) 75%);
+	background-size: 16px 16px;
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 </style>

@@ -2,6 +2,8 @@
 import { lookupThumbhash } from '~/composables/useThumbhash';
 import { decodeThumbhashPlaceholder, thumbhashAverageColor } from '~/utils/thumbhash';
 
+const PHOTO_FADE_MS = 280;
+
 const props = defineProps({
 	src: {
 		type: String,
@@ -53,7 +55,7 @@ const frameStyle = computed(() => {
 	// Fill mode is for parents that already reserve a box (homepage carousels).
 	// Intrinsic ratios would otherwise fight that reserved geometry.
 	if (!props.fill && width && height) style.aspectRatio = `${width} / ${height}`;
-	if (averageColor.value) style.backgroundColor = averageColor.value;
+	if (!loaded.value && averageColor.value) style.backgroundColor = averageColor.value;
 	return style;
 });
 
@@ -61,21 +63,66 @@ const photo = ref(null);
 const placeholderUrl = ref();
 const enhanced = ref(false);
 const loaded = ref(false);
+const placeholderRetired = ref(false);
+let retireTimer;
+
+function retirePlaceholder(afterFade) {
+	if (retireTimer) {
+		clearTimeout(retireTimer);
+		retireTimer = undefined;
+	}
+	if (!afterFade) {
+		placeholderRetired.value = true;
+		return;
+	}
+	retireTimer = setTimeout(() => {
+		placeholderRetired.value = true;
+		retireTimer = undefined;
+	}, PHOTO_FADE_MS);
+}
+
+function markLoaded({ fade } = { fade: false }) {
+	if (loaded.value) return;
+	loaded.value = true;
+	retirePlaceholder(fade);
+}
 
 function onPhotoLoad(event) {
 	const current = event.target?.currentSrc || event.target?.src || '';
 	if (!current || current.startsWith('data:image/gif')) return;
-	loaded.value = true;
+	// Lazy photos fade in over the placeholder. Keep it until that fade ends
+	// so opaque images still crossfade the same way they do today.
+	markLoaded({ fade: enhanced.value && !props.eager });
+}
+
+function syncLoadedFromPhoto() {
+	const img = photo.value;
+	if (!(img instanceof HTMLImageElement)) return false;
+	if (img.complete && img.naturalWidth > 0) {
+		markLoaded({ fade: false });
+		return true;
+	}
+	return false;
 }
 
 onMounted(() => {
 	enhanced.value = true;
 	placeholderUrl.value = decodeThumbhashPlaceholder(resolvedHash.value);
-	if (photo.value?.complete && photo.value.naturalWidth > 0) loaded.value = true;
+	if (!syncLoadedFromPhoto()) {
+		// Cached files can finish between the SSR paint and hydration, so the
+		// load event may already have fired by the time this listener is ready.
+		requestAnimationFrame(() => {
+			syncLoadedFromPhoto();
+		});
+	}
+});
+
+onBeforeUnmount(() => {
+	if (retireTimer) clearTimeout(retireTimer);
 });
 
 watch(resolvedHash, (hash) => {
-	if (!import.meta.client) return;
+	if (!import.meta.client || loaded.value) return;
 	placeholderUrl.value = decodeThumbhashPlaceholder(hash);
 });
 
@@ -99,12 +146,12 @@ if (props.eager) {
 	<span
 		v-bind="$attrs"
 		class="thumb-frame"
-		:class="{ 'is-enhanced': enhanced, 'is-fill': fill }"
+		:class="{ 'is-enhanced': enhanced, 'is-fill': fill, 'is-loaded': loaded }"
 		:style="frameStyle"
 		:data-thumbhash="resolvedHash"
 	>
 		<img
-			v-if="placeholderUrl"
+			v-if="placeholderUrl && !placeholderRetired"
 			class="thumb-placeholder"
 			:src="placeholderUrl"
 			alt=""
@@ -135,6 +182,9 @@ if (props.eager) {
 	width: 100%;
 	overflow: hidden;
 	background-color: var(--color-sys-dis, transparent);
+}
+.thumb-frame.is-loaded {
+	background-color: transparent;
 }
 .thumb-placeholder,
 .thumb-photo {
