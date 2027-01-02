@@ -36,32 +36,53 @@ const iconStrokeWidth = ref(0.1125);
 		<hr />
 		<fieldset>
 			<div>
-				<label for="icon-size"
-					>Change size → <em>{{ iconSize }}rem</em>
-					<input id="icon-size" name="icon-size" type="range" min="1" max="12" step="0.01" v-model="iconSize" />
-				</label>
-				<label for="icon-fill"
-					>Change fill color → <em>{{ iconFillColor }}</em>
-					<input id="icon-fill" name="icon-fill" type="color" v-model="iconFillColor" />
-				</label>
+				<RangeField
+					id="icon-size"
+					name="icon-size"
+					label="Change size"
+					unit="rem"
+					v-model="iconSize"
+					:min="1"
+					:max="12"
+					:step="0.01"
+					:show-value="false"
+				>
+					<template #label>
+						Change size → <em>{{ iconSize }}rem</em>
+					</template>
+				</RangeField>
+				<ColorField id="icon-fill" name="icon-fill" label="Change fill color" v-model="iconFillColor">
+					<template #label>
+						Change fill color → <em>{{ iconFillColor }}</em>
+					</template>
+				</ColorField>
 			</div>
 			<div>
-				<label for="icon-stroke-width"
-					>Change stroke width → <em>{{ iconStrokeWidth }}em</em>
-					<input
-						id="icon-stroke-width"
-						name="icon-stroke-width"
-						type="range"
-						min="0.05"
-						max="0.25"
-						step="0.01"
-						v-model="iconStrokeWidth"
-					/>
-				</label>
-				<label for="icon-stroke-color"
-					>Change stroke color → <em>{{ iconStrokeColor }}</em>
-					<input id="icon-stroke-color" name="icon-stroke-color" type="color" v-model="iconStrokeColor" />
-				</label>
+				<RangeField
+					id="icon-stroke-width"
+					name="icon-stroke-width"
+					label="Change stroke width"
+					unit="em"
+					v-model="iconStrokeWidth"
+					:min="0.05"
+					:max="0.25"
+					:step="0.01"
+					:show-value="false"
+				>
+					<template #label>
+						Change stroke width → <em>{{ iconStrokeWidth }}em</em>
+					</template>
+				</RangeField>
+				<ColorField
+					id="icon-stroke-color"
+					name="icon-stroke-color"
+					label="Change stroke color"
+					v-model="iconStrokeColor"
+				>
+					<template #label>
+						Change stroke color → <em>{{ iconStrokeColor }}</em>
+					</template>
+				</ColorField>
 			</div>
 		</fieldset>
 	</section>
@@ -80,33 +101,20 @@ em {
 	display: contents;
 	color: var(--color-focus-main);
 }
-input {
-	margin: unset;
-	margin-block-start: var(--space-2xs);
-}
 hr {
 	margin-block-start: var(--space-xs);
 	margin-block-end: var(--space-m);
 }
-fieldset,
-label {
-	display: flex;
-}
-label {
-	flex-direction: column;
-}
-
 fieldset {
+	display: flex;
 	gap: var(--space-m);
+	border: unset;
 }
 fieldset div {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-m);
-}
-input[type='range'] {
-	width: 100%;
 }
 
 @media (width <= $display-width-xs) {

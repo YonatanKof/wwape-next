@@ -84,6 +84,7 @@ export default defineNuxtConfig({
 		'~/assets/styles/utopia.scss',
 		'~/assets/styles/table.scss',
 		'~/assets/styles/typography.scss',
+		'~/assets/styles/forms.scss',
 	],
 	vite: {
 		css: {
