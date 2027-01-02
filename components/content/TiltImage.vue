@@ -35,17 +35,30 @@ const { open, close } = useModal({
 		},
 	},
 	slots: {
-		default: `<img src="${props.img2}" alt="${props.alt}" />`,
+		default: `<img src="${props.img2}" alt="${props.alt || props.desc || ''}" />`,
 	},
 });
+
+function imageAlt(index) {
+	if (props.alt) return props.alt;
+	if (props.desc) return `${props.desc} (${index} of 3)`;
+	return '';
+}
 </script>
 <template>
 	<ModalsHost />
 	<span>
-		<div @click="open" @keyup.enter="open">
-			<NuxtImg vi-if="img1" class="img1" :src="img1" />
-			<NuxtImg vi-if="img2" class="img2" :src="img2" />
-			<NuxtImg vi-if="img3" class="img3" :src="img3" />
+		<div
+			role="button"
+			tabindex="0"
+			:aria-label="desc || alt || 'Open image preview'"
+			@click="open"
+			@keydown.enter.prevent="open"
+			@keydown.space.prevent="open"
+		>
+			<NuxtImg v-if="img1" class="img1" :src="img1" :alt="imageAlt(1)" />
+			<NuxtImg v-if="img2" class="img2" :src="img2" :alt="imageAlt(2)" />
+			<NuxtImg v-if="img3" class="img3" :src="img3" :alt="imageAlt(3)" />
 		</div>
 		<em v-if="desc" v-html="desc"></em>
 	</span>
@@ -63,6 +76,7 @@ span {
 	padding: var(--space-xs);
 }
 div {
+	@include focus();
 	cursor: pointer;
 	display: grid;
 	grid-template-columns: repeat(12, 1fr);

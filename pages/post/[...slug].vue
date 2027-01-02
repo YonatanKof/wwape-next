@@ -58,7 +58,7 @@ nuxtApp.$pageMetaTags({
 								<p v-if="doc.updated">Updated {{ $formatDate(doc.updated) }}</p>
 							</span>
 							<hr />
-							<h3 id="sub-title" v-html="doc.description"></h3>
+							<h2 id="sub-title" v-html="doc.description"></h2>
 						</div>
 						<PriorityCover
 							v-if="doc.cover_image"

@@ -64,7 +64,7 @@ const { $formatDate } = useNuxtApp();
 		<template #default="{ item, index }" :key="index">
 			<NuxtLink @click="trigger([{ duration: 50 }], { intensity: 1 })" class="item" v-if="item._path" :to="item._path + '/'">
 				<div class="item-content">
-					<h3 id="title">{{ item.title }}</h3>
+					<h2 id="title">{{ item.title }}</h2>
 					<p v-if="showDate" id="mata-data">{{ $formatDate(item.date) }}</p>
 					<p v-if="item.description && showDesc" v-html="item.description"></p>
 				</div>

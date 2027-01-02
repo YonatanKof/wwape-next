@@ -13,23 +13,23 @@ defineProps({
 
 <template>
 	<section>
-		<h3 id="title">See More</h3>
+		<h2 id="title">See More</h2>
 		<hr />
 		<nav class="more">
 			<nuxt-link class="item" v-if="prev" :to="prev?._path">
-				<h6 class="item-content"><span>back</span> {{ prev.title }}</h6>
+				<p class="item-content"><span>back</span> {{ prev.title }}</p>
 				<img :src="prev?.social_image" :alt="prev?.image_alt" />
 			</nuxt-link>
 			<nuxt-link v-else class="item">
-				<h6 class="item-content">No previous items</h6>
+				<p class="item-content">No previous items</p>
 				<img src="/no-prev-next.webp" alt="An image for no previous items" />
 			</nuxt-link>
 			<nuxt-link class="item" v-if="next" :to="next?._path">
-				<h6 class="item-content"><span>next</span> {{ next.title }}</h6>
+				<p class="item-content"><span>next</span> {{ next.title }}</p>
 				<img :src="next?.social_image" :alt="next?.image_alt" />
 			</nuxt-link>
 			<nuxt-link v-else class="item">
-				<h6 class="item-content">No next items</h6>
+				<p class="item-content">No next items</p>
 				<img src="/no-prev-next.webp" alt="An image for no next items" />
 			</nuxt-link>
 		</nav>
@@ -51,6 +51,10 @@ img {
 .item-content {
 	margin: var(--space-s);
 	display: block;
+	font-family: var(--font-hand);
+	font-size: var(--step-0);
+	font-variation-settings: 'INFM' 100, 'wght' 500, 'BNCE' 25, 'ital' 1;
+	line-height: 1.125;
 }
 hr {
 	margin-block-end: var(--space-s);

@@ -21,7 +21,7 @@ Unlike RGB's technical approach, this perceptual model mirrors how we naturally 
 The `hwb()` function defines colors using **Hue** with **Whiteness** and **Blackness** values, plus optional transparency. Here, the **Hue** is its pure color, 
 adding the **Whiteness** and **Blackness** will change its lightness or darkness, and mixing them will produce everything in between.
 
-#### A simple way to understand the `hwb()` model
+### A simple way to understand the `hwb()` model
 
 ::GridBlockTwo{frOne="3fr" frTwo="2fr" gap="var(--space-m)"}
 :::GridUnit

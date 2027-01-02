@@ -8,7 +8,7 @@ usePlaygroundPage(
 <template>
 	<PlaygroundShell
 		title="Header and nav"
-		note="The live header and footer stay on the page. These frames show the same components in isolation, including the simple header used on unpublished pages."
+		note="The live header and footer stay on the page. These frames show the same components in isolation, including the simple header used on unpublished pages. Nav links use their visible text as the accessible name."
 	>
 		<PlaygroundSection title="AppHeader">
 			<div class="pg-stack">

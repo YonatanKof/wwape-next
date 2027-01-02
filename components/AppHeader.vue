@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const config = useRuntimeConfig();
 import { useWebHaptics } from 'web-haptics/vue';
 const { trigger } = useWebHaptics();
 const haptic = () => trigger([{ duration: 50 }], { intensity: 1 });
@@ -14,16 +13,16 @@ defineProps({
 <template>
 	<header>
 		<nuxt-link @click="haptic" class="home-link" :to="{ name: 'index' }" title="Go to Homepage" aria-label="Go to Homepage">
-			<ScriptKofLogo class="kof-logo" />
+			<ScriptKofLogo class="kof-logo" aria-hidden="true" />
 		</nuxt-link>
 		<div>
-			<nav v-show="isSimple">
+			<nav v-show="isSimple" aria-label="Site">
 				<nuxt-link @click="haptic"  :to="{ name: 'index' }">Visit WWape</nuxt-link>
 			</nav>
-			<nav v-show="!isSimple">
-				<nuxt-link @click="haptic"  :to="{ name: 'index' }" :aria-label="`Go to ${config.public.siteName} home page`">WWApe</nuxt-link>
-				<nuxt-link @click="haptic"  :to="{ name: 'design' }" aria-label="Go to design page">Designs</nuxt-link>
-				<nuxt-link @click="haptic"  :to="{ name: 'post' }" aria-label="Go to Post page">Posts</nuxt-link>
+			<nav v-show="!isSimple" aria-label="Site">
+				<nuxt-link @click="haptic"  :to="{ name: 'index' }">WWApe</nuxt-link>
+				<nuxt-link @click="haptic"  :to="{ name: 'design' }">Designs</nuxt-link>
+				<nuxt-link @click="haptic"  :to="{ name: 'post' }">Posts</nuxt-link>
 				<nuxt-link @click="haptic"  :to="{ name: 'work' }">Work</nuxt-link>
 			</nav>
 			<!-- <ColorModeSwitch /> -->

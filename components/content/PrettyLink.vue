@@ -30,7 +30,7 @@ defineProps({
 			<p>{{ icon }}</p>
 		</span>
 		<span :title="`Visit the '${title}' page`">
-			<h6 v-html="title"></h6>
+			<p class="pretty-link-title" v-html="title"></p>
 			<p v-if="desc" v-html="desc"></p>
 		</span>
 		<div>
@@ -87,19 +87,19 @@ defineProps({
 	margin-inline-start: var(--space-s);
 }
 .pretty-link span:last-of-type p,
-.pretty-link span:last-of-type h6 {
+.pretty-link span:last-of-type .pretty-link-title {
 	overflow: hidden;
     word-break: break-all;
 	display: -webkit-box;
 	-webkit-line-clamp: 1;
 	-webkit-box-orient: vertical;
 }
-.pretty-link span:last-of-type p {
+.pretty-link span:last-of-type p:not(.pretty-link-title) {
 	font-size: var(--step--2);
 	margin: unset;
 	color: var(--color-sys-slight);
 }
-.pretty-link span:last-of-type h6 {
+.pretty-link span:last-of-type .pretty-link-title {
 	line-height: 1.5;
 	margin: unset;
 	font-family: var(--font-hand);

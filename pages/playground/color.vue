@@ -111,11 +111,11 @@ onBeforeUnmount(() => {
 			<button type="button" @click="restoreTokens">Restore original tokens</button>
 		</PlaygroundSection>
 
-		<PlaygroundSection title="HwbColorModel" note="From the HWB colors post. The hue slider starts from a value stored in Nuxt state so SSR and the client match.">
+		<PlaygroundSection title="HwbColorModel" note="From the HWB colors post. The hue slider starts from a value stored in Nuxt state so SSR and the client match. Swatch numbers use black or white from each swatch's lightness.">
 			<HwbColorModel />
 		</PlaygroundSection>
 
-		<PlaygroundSection title="HwbCircle" note="Present in content components. The HWB post currently uses a static diagram instead.">
+		<PlaygroundSection title="HwbCircle" note="Present in content components. The HWB post currently uses a static diagram instead. Labels use dark or light text so they stay readable on the wheel.">
 			<div class="wheel-frame">
 				<HwbCircle />
 			</div>

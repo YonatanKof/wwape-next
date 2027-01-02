@@ -84,10 +84,14 @@ const shiftOffset = 10;
 	transform: rotateZ(-36deg);
 }
 p {
-	color: var(--color-sys-slight);
+	color: #111111;
 	font-family: var(--font-mono);
 	font-size: var(--step-2);
 	font-variation-settings: 'MONO' 1;
+	text-shadow:
+		0 0 0.18em #ffffff,
+		0 0 0.36em #ffffff,
+		0 1px 0 #ffffff;
 	@container wheel (width < 500px) {
 		font-size: var(--step-1);
 	}
@@ -120,6 +124,11 @@ p {
 	}
 	:nth-child(3) {
 		top: 30%;
+		color: #ffffff;
+		text-shadow:
+			0 0 0.18em #000000,
+			0 0 0.36em #000000,
+			0 1px 0 #000000;
 	}
 }
 .numbers-degs {
