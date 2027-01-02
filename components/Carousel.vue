@@ -44,11 +44,14 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 </script>
 
 <template>
-	<NuxtLink :to="linkTo" class="carousel-link" :style="{ '--carousel-ratio': props.aspectRatio }">
-		<h5>{{ props.linkToDisplayText }}</h5>
-		<Carousel v-bind="carouselConfig">
+	<div class="carousel-link" :style="{ '--carousel-ratio': props.aspectRatio }">
+		<NuxtLink :to="linkTo" class="carousel-hit">
+			<span class="carousel-hit-label">{{ props.linkToDisplayText }}</span>
+		</NuxtLink>
+		<p class="carousel-cta" aria-hidden="true">{{ props.linkToDisplayText }}</p>
+		<Carousel v-bind="carouselConfig" :aria-label="props.linkToDisplayText">
 			<Slide v-for="(item, index) in contentData" :key="index">
-				<h6 v-if="withTitle">{{ item.title }}</h6>
+				<p v-if="withTitle" class="carousel-slide-title">{{ item.title }}</p>
 				<SizedImage
 					class="carousel-image"
 					fill
@@ -63,7 +66,7 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 				<Pagination />
 			</template>
 		</Carousel>
-	</NuxtLink>
+	</div>
 </template>
 
 <style lang="scss">
@@ -83,13 +86,14 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 	--vc-pgn-border-radius: var(--border-radius-sm);
 	--vc-pgn-height: calc(0.75 * var(--space-2xs));
 	--vc-pgn-width: calc(0.75 * var(--space-2xs));
-	--vc-pgn-gap: calc(0.75 * var(--space-2xs));
-	--vc-png-bottom: var(--space-2xs);
+	--vc-pgn-gap: 0px;
+	--vc-png-bottom: var(--space-3xs);
+	--vc-pgn-hit: 24px;
 	box-shadow: var(--shadow-lg-stronger);
 	border-radius: var(--border-radius-sm);
 	corner-shape: superellipse(2);
 	overflow: hidden;
-	button {
+	button:not(.carousel__pagination-button) {
 		box-shadow: unset;
 		transform: unset;
 	}
@@ -106,12 +110,11 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 		transition: background-color ease-in-out 250ms;
 		border-radius: var(--border-radius-sm);
 		corner-shape: superellipse(2);
+		pointer-events: none;
 	}
-	&:hover {
-		&::after {
-			background-color: var(--color-sys-slight);
-		}
-	}
+}
+.carousel-link:hover .carousel::after {
+	background-color: var(--color-sys-slight);
 }
 .carousel .carousel__viewport,
 .carousel .carousel__track,
@@ -133,17 +136,56 @@ function coverHash(item: { cover_image: string; cover_image_thumbhash?: string }
 	height: 100%;
 	object-fit: cover;
 }
+.carousel .carousel__pagination,
+.carousel .carousel__pagination-button {
+	pointer-events: auto;
+}
+.carousel .carousel__pagination {
+	z-index: 40;
+	gap: 0;
+}
+.carousel .carousel__pagination-button,
+.carousel .carousel__pagination-button:hover,
+.carousel .carousel__pagination-button--active {
+	position: relative;
+	width: var(--vc-pgn-hit);
+	height: var(--vc-pgn-hit);
+	margin: 0;
+	padding: 0;
+	background-color: transparent;
+	border-radius: var(--border-radius-sm);
+	box-shadow: none;
+	transform: none;
+}
+.carousel .carousel__pagination-button::before {
+	content: '';
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 50%;
+	width: var(--vc-pgn-width);
+	height: var(--vc-pgn-height);
+	border-radius: var(--vc-pgn-border-radius);
+	background-color: var(--vc-pgn-background-color);
+	transform: translate(-50%, -50%);
+}
+.carousel .carousel__pagination-button--active::before,
+.carousel .carousel__pagination-button:hover::before {
+	background-color: var(--vc-pgn-active-color);
+}
+.carousel .carousel__pagination-button:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--space-3xs) var(--color-focus-slight);
+}
 </style>
 <style lang="scss" scoped>
 img {
 	border-radius: unset;
 }
-a {
-	@include link(none);
+.carousel-link {
 	@include focus();
 	transition: transform ease-in-out 250ms;
 	position: relative;
-	h5 {
+	.carousel-cta {
 		position: absolute;
 		inset: 0;
 		inset-block-start: 47.5%;
@@ -153,20 +195,54 @@ a {
 		transition: opacity ease-in-out 250ms;
 		color: var(--color-sys-invert-main);
 		pointer-events: none;
+		margin: unset;
+		font-family: var(--font-hand);
+		font-size: var(--step-1);
+		font-variation-settings: 'INFM' 100, 'wght' 500, 'BNCE' 25, 'ital' 1;
+		line-height: 1.125;
 	}
 	&:hover {
 		transform: scale(1.025);
-		h5 {
+		.carousel-cta {
 			opacity: 1;
 		}
 	}
 }
-h6 {
+.carousel-hit {
+	@include link(none);
+	@include focus();
+	position: absolute;
+	inset: 0;
+	z-index: 25;
+	border-radius: var(--border-radius-sm);
+}
+.carousel-hit-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.carousel {
+	pointer-events: none;
+	position: relative;
+	z-index: 26;
+}
+.carousel-slide-title {
 	position: absolute;
 	padding: var(--space-s);
 	inset-inline: 0;
 	inset-block-start: 0;
+	margin: unset;
 	color: var(--color-sys-invert-main);
 	background-color: var(--color-sys-slight);
+	font-family: var(--font-hand);
+	font-size: var(--step-0);
+	font-variation-settings: 'INFM' 100, 'wght' 500, 'BNCE' 25, 'ital' 1;
+	line-height: 1.125;
 }
 </style>

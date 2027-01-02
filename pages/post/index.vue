@@ -11,8 +11,8 @@ const { data } = await useContentData('post-list', () => {
 });
 </script>
 <template>
-	<div>
+	<main>
 		<IntroText title="Posts" text="Nobody reads, yet I write stories and insights when I get the chance – design tips, personal projects, dev stuff, and whatnot"/>
 		<ItemList :design-data="data" />
-	</div>
+	</main>
 </template>

@@ -213,6 +213,7 @@ sup {
 a,
 .link {
 	@include link();
+	@include focus();
 }
 .router-link-active {
 	border-color: var(--color-brand-dim);

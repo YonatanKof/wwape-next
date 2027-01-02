@@ -46,11 +46,11 @@ function confirm() {
 			<template v-slot="{ doc }">
 				<button v-if="doc.showToc === true" @click="show = true">Table of content</button>
 				<TableOfContent v-model="show" @confirm="() => confirm()" :tocData="doc.body?.toc" />
-				<main>
+				<article>
 					<section id="article-header">
 						<div id="article-info">
 							<h1 id="title">{{ doc.title }}</h1>
-							<h3 id="sub-title">{{ doc.description }}</h3>
+							<h2 id="sub-title">{{ doc.description }}</h2>
 							<span class="meta-data">
 								<p>Posted {{ $formatDate(doc.date) }}</p>
 								<p v-if="doc.updated">•</p>
@@ -67,7 +67,7 @@ function confirm() {
 						</div>
 					</section>
 					<span class="content-renderer"><ContentRenderer :value="doc" /></span>
-				</main>
+				</article>
 			</template>
 			<template #not-found>
 				<MissingPage />

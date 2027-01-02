@@ -19,9 +19,7 @@ const haptic = () => trigger([{ duration: 50 }], { intensity: 1 });
 			<nuxt-link @click="haptic" href="//instagram.com/yonatan_kof/" target="_blank" rel="nofollow noopener noreferrer"
 				>Instagram</nuxt-link
 			>
-			<nuxt-link @click="haptic" :to="{ name: 'music' }" aria-label="Goto Playlists and Mixes page"
-				>Mixed Music</nuxt-link
-			>
+			<nuxt-link @click="haptic" :to="{ name: 'music' }">Mixed Music</nuxt-link>
 		</p>
 		<span class="footer__copyright">
 			<p>

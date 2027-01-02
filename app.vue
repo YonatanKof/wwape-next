@@ -27,11 +27,11 @@ useHead({
 </script>
 
 <template>
-	<main class="main-app">	
+	<div class="main-app">
 		<AppHeader />
 		<NuxtPage />
 		<AppFooter />
-	</main>
+	</div>
 </template>
 
 <style lang="scss">
